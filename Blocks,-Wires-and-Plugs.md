@@ -1,0 +1,41 @@
+# Blocks, Wires and Plugs
+
+The key elements in `bdsim` are blocks and wires.  
+
+## Blocks
+
+Blocks are created by methods of the `Simulation` object, for example
+
+```
+bike = bd.BICYCLE(x0=[5, 2, 0])
+```
+
+represents a dynamic model of a vehicle with bicycle kinematics.
+`bike` an instance of a `_Bicycle` class which is a subclass of `Transfer` (transfer function or stateful block) which is a subclass of `Block`.
+
+This particular block has two input ports and two output ports.  Blocks have many attributes but key ones are:
+
+- `blockclass` either `'sink'`, `'source'`, `'function'` or `'transfer'`
+- `type` the block type, eg. `'bicycle'` or `'constant'`
+- `nin` number of input ports, would be 0 for a source
+- `nout` number of output ports, would be 0 for a sink
+- `nstates` number of states, 0 for everything except a `Transfer` subclass block
+- `name` the name optionally assigned by the user
+- `x` the state vector, for `Transfer` subclass only, as a numpy array
+- `sim` a reference to the `Simulation` instance in which this block was instantiated
+
+## Plugs
+
+`bike[0]` is an instance of a `Plug` object which represents a block and a specific port.  It is neither an input or output port, that depends on the context and is determined later.  The `Plug` has attributes:
+
+- `block` the block it refers to
+- `port` the port on the block
+- `type` has the values None (not yet determined), `'start'` or `'end'`
+
+## Wires
+A wire connects two plugs, or a wire has a plug on each end. Wires don't directly reference blocks, it always via a plug.
+
+A wire has attributes
+
+- `start` the plug that connects to an output
+- `end` the plug that connects to an input
