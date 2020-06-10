@@ -1,0 +1,181 @@
+# Connecting blocks
+
+include block diagram
+
+```
+goal = bd.CONSTANT([5, 5])
+error = bd.SUM('+-')
+d2goal = bd.FUNCTION(lambda d: math.sqrt(d[0]**2 + d[1]**2))
+h2goal = bd.FUNCTION(lambda d: math.atan2(d[1], d[0]))
+heading_error = bd.SUM('+-', angles=True)
+Kv = bd.GAIN(0.5)
+Kh = bd.GAIN(4)
+bike = bd.BICYCLE(x0=[5, 2, 0])
+vplot = bd.VEHICLE(scale=[0, 10], size=0.7, shape='box', init=graphics)
+vscope = bd.SCOPE(name='velocity')
+hscope = bd.SCOPE(name='heading')
+mux = bd.MUX(2)
+
+```
+
+## Connecting the blocks
+There are many different ways to express the connections between the blocks.
+
+### Using connect: point to point
+```
+bd.connect(goal, error[0])
+bd.connect(error, d2goal)
+bd.connect(error, h2goal)
+bd.connect(d2goal, Kv)
+bd.connect(Kv, bike[0])
+bd.connect(Kv, vscope)
+bd.connect(h2goal, heading_error[0])
+bd.connect(bike[2], heading_error[1])
+bd.connect(heading_error, hscope)
+bd.connect(heading_error, Kh)
+bd.connect(Kh, bike[1])
+bd.connect(bike[0], mux[0])
+bd.connect(bike[1], mux[1])
+bd.connect(bike[0], vplot[0])
+bd.connect(bike[1], vplot[1])
+bd.connect(bike[2], vplot[2])
+bd.connect(mux, error[1])
+```
+which is 17 lines of code.
+
+The first argument is implicitly an output port, and the second argument is implicitly
+an output port.
+
+The arguments can be either blocks or plugs. In the first line, the first argument `goal` is to a block but the method builds a `Plug` for `goal[0]`.  If no index given the first port is assumed.  The second argument `error[0]` is a plug.
+
+### Using multi-connect
+The `connect` method can accept multiple destinations, ie. `connect(src, dest1, dest2, dest3)` which creates 3 wires: src-dest1, src-dest2, src-dest3.
+
+```
+bd.connect(goal, error[0])
+bd.connect(error, d2goal, h2goal)     # changed
+bd.connect(d2goal, Kv)
+bd.connect(Kv, bike[0], vscope)       # changed
+bd.connect(h2goal, heading_error[0])
+bd.connect(bike[2], heading_error[1])
+bd.connect(heading_error, hscope, Kh) # changed
+bd.connect(Kh, bike[1])
+bd.connect(bike[0], mux[0])
+bd.connect(bike[1], mux[1])
+bd.connect(bike[0], vplot[0])
+bd.connect(bike[1], vplot[1])
+bd.connect(bike[2], vplot[2])
+bd.connect(mux, error[1])
+```
+which is 14 lines of code.
+
+### Using slices
+In the case where multiple wires, on different ports, connect two blocks we can use a more succint notation.  Instead of a single port index we can use Python slice notation, with a start value, stop value and optional step.  A slice can count upwards, eg. `[0:5:2]` which is (0, 2, 4)` or downwards eg. `[5:2:-1]` which is `(5,4,3)`.
+
+```
+bd.connect(goal, error[0])
+bd.connect(error, d2goal, h2goal)
+bd.connect(d2goal, Kv)
+bd.connect(Kv, bike[0], vscope)
+bd.connect(h2goal, heading_error[0])
+bd.connect(bike[2], heading_error[1])
+bd.connect(heading_error, hscope, Kh)
+bd.connect(Kh, bike[1])
+bd.connect(bike[0:2], mux[0:2])           # changed
+bd.connect(bike[0:3], vplot[0:3])    # changed
+bd.connect(mux, error[1])
+```
+which is 11 lines of code.
+
+We have used slices to connect multiple output ports of `bike` to subsequent blocks.
+All blocks and plugs passed to the `connect` method must have the same number of wires.
+
+If the source is a slice, then all the destingations must be a slice.  A block name
+by itself is equivalent to `block[0]` which is a single wire.
+
+
+### Using names
+```
+bd.connect(goal, error[0])
+bd.connect(error, d2goal, h2goal)
+bd.connect(d2goal, Kv)
+bd.connect(Kv, bike.v, vscope)        # changed
+bd.connect(h2goal, heading_error[0])
+bd.connect(bike[2], heading_error[1])
+bd.connect(heading_error, hscope, Kh)
+bd.connect(Kh, bike.gamma)            # changed
+bd.connect(bike[0:2], mux[0:2])
+bd.connect(bike[0:3], vplot[0:3])
+bd.connect(mux, error[1])
+```
+which is 11 lines of code.
+
+Some blocks have attributes which return `Plug`s just as indices do.  For the `BICYCLE` block `.v` is equivalent to `[0]`, and `.gamma` is equivalent to `[1]`.
+
+These name aliases can be established when you [create your own block]() or as extra
+arguments to any block.  For example, we could rewrite these block definitions as:
+
+```
+goal = bd.CONSTANT([5, 5], onames=('g',)
+d2goal = bd.FUNCTION(lambda d: math.sqrt(d[0]**2 + d[1]**2), \
+    onames=('d',), inames=('x',))
+```
+where we pass in tuples of names for the input or output ports.
+Now we can refer to `goal.g` or `d2goal.x`.
+
+Names can also use `matplotlib`'s `mathtext` notation which is a simple subset of 
+LaTeX. For example:
+
+```
+goal = bd.CONSTANT([5, 5], onames=(r'$x_g$',)
+```
+will create an output port names `xg` where the LaTeX markup characters have been stripped, but the mathtext string would be propogated to other blocks and would be displayed on say the axis or legend of a plot.  Note that you need to use a raw string with the r-prefix.
+
+
+### Using assignment
+```
+goal[0] = error[0]
+d2goal[0] = error
+h2goal[0] = error
+Kv[0] = d2goal
+bike.v = Kv
+vscope[0] = Kv
+heading_error[0] = h2goal
+heading_error[1] = bike[2]
+hscope[0] = heading_error
+Kh[0] = = heading_error
+bike.gamma = Kh
+mux[0:2] = bike[0:2]
+vplot[0:3] = bike[0:3]
+error[1] = mux
+```
+which is 14 lines of code.  It is not possible to express multi-connections using
+assignments.  Note that the left-hand side must always be a `Plug`, ie. it must have
+an index or attribute.
+
+### Using assignment and join operator
+```
+goal[0] = error[0]
+d2goal[0] = error
+h2goal[0] = error
+Kv[0] = d2goal
+bike.v = Kv
+vscope[0] = Kv
+heading_error[0] = h2goal
+heading_error[1] = bike[2]
+hscope[0] = heading_error
+bike.gamma = heading_error * Kh   # changed
+mux[0:2] = bike[0:2]
+vplot[0:3] = bike[0:3]
+error[1] = mux
+```
+which is 13 lines of code.  Instead of connecting `heading_error` to `Kh`, and then
+to `bike.gamma` we have done it inline using the `*` operator.  We could also have chosen to instantiate the `Kh` block inline by:
+
+```
+bike.gamma = heading_error * bd.GAIN(4)
+```
+
+## Errors during wiring
+
+No errors are checked for during the wiring phase. This happens in the compilation stage.
