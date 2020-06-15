@@ -1,4 +1,4 @@
-Given a `Simulation` object instance
+The first step is to create a `Simulation` object instance
 
 ```
 import bdsim
@@ -10,12 +10,16 @@ which loads blocks from a number of modules in the `bdsim/blocks` folder.
 We create blocks using this object's factory methods.  For example
 
 ```
->>> gain = bd.GAIN(4)
+gain = bd.GAIN(4)
+```
+
+is a gain block represented by an instance of the class `Gain`
+
+```
 >>> type(gain)
 <class 'bdsim.blocks.functions.Gain'>
 ```
-
-returns a block of class `Gain` which has the class hierarchy `Gain` &rarr; `FunctionBlock` &rarr; `Block`.
+which has the class hierarchy `Gain` &rarr; `FunctionBlock` &rarr; `Block`.
 
 Blocks belong to one of four main subclasses:
 
