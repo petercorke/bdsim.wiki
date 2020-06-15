@@ -52,7 +52,7 @@ which is 17 lines of code.
 The first argument is implicitly an output port, and the second argument is implicitly
 an input port.
 
-The arguments can be either [blocks or plugs](https://github.com/petercorke/bdsim/wiki/Blocks,-Wires-and-Plugs). In the first line, the first argument `goal` is to a block but the method builds a [`Plug`](https://github.com/petercorke/bdsim/wiki/Blocks,-Wires-and-Plugs#plugs) for `goal[0]`.  If no index given the first port is assumed.  The second argument `error[0]` is a plug..
+The arguments can be either [blocks or plugs](Blocks,-Wires-and-Plugs). In the first line, the first argument `goal` is to a block but the method builds a [`Plug`](Blocks,-Wires-and-Plugs#plugs) for `goal[0]`.  If no index given the first port is assumed.  The second argument `error[0]` is a plug..
 
 This format is easy to auto-generate, perhaps from some kind of graphical layout tool.
 
