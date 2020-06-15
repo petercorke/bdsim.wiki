@@ -1,8 +1,8 @@
 Using bdsim
 
-- [Adding blocks](https://github.com/petercorke/bdsim/wiki/Adding-blocks)
-- [Connecting blocks](https://github.com/petercorke/bdsim/wiki/Connecting-blocks)
-- [Compiling](https://github.com/petercorke/bdsim/wiki/Compiling)
+- [Adding blocks](Adding-blocks)
+- [Connecting blocks](Connecting-blocks)
+- [Compiling](Compiling)
 - [Running](https://github.com/petercorke/bdsim/wiki/Running)
 - [Figures](https://github.com/petercorke/bdsim/wiki/Figures)
 
