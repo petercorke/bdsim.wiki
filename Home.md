@@ -49,6 +49,7 @@ Ports are designated using Python indexing and slicing notation, for example `su
 
 More details on this Wiki about:
 
-- [Adding blocks](https://github.com/petercorke/bdsim/wiki/Adding-blocks)
-- [Connecting blocks](https://github.com/petercorke/bdsim/wiki/Connecting-blocks)
+- [Adding blocks](Adding-blocks)
+- [Connecting blocks](Connecting-blocks)
+- [Running the simulation](Running)
 
