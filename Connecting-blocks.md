@@ -17,15 +17,24 @@ heading_error = bd.SUM('+-', angles=True)
 Kv = bd.GAIN(0.5)
 Kh = bd.GAIN(4)
 bike = bd.BICYCLE(x0=[5, 2, 0])
-vplot = bd.VEHICLE(scale=[0, 10], size=0.7, shape='box', init=graphics)
+
+def background_graphics(ax):
+    ax.plot(5, 5, '*')
+    ax.plot(5, 2, 'o')
+
+vplot = bd.VEHICLE(scale=[0, 10], size=0.7, shape='box', init=background_graphics)
 vscope = bd.SCOPE(name='velocity')
 hscope = bd.SCOPE(name='heading')
 mux = bd.MUX(2)
-
 ```
+Things to note:
+
+- the `FUNCTION` blocks are passed lambda functions.  The value at the input port is assigned to the parameter `d` and the function result appears at the output port.  In this case, the number of input and output ports are each one (default).  A function can receive multiple input arguments, from multiple input ports, and can return results to multiple output ports using a list.
+- the second instance of `SUM` has the option `angles=True` to indicate that the signals are angles and to wrap the result into the range [-&pi; &pi;).
+- the VEHICLE block is passed a function which initialises the graphic display, in this case by marking the start and goal positions.  The first argument `scale=[0, 10]` indicates that minimum and maximum coordinate, and since it is only a 2-vector it is applied to both the x- and y-axes.  A 4-vector allows independent control over the scale for both axes. 
 
 ## Connecting the blocks
-There are many different ways to express the connections between the blocks.
+There are many different ways (maybe too many) to express the connections between the blocks.
 
 ### Using connect: point to point
 ```
@@ -162,6 +171,9 @@ assignments.  Note that the left-hand side must always be a `Plug`, ie. it must 
 an index or attribute.
 
 ### Using assignment and join operator
+
+This next bit is still bleeding edge...
+
 ```
 goal[0] = error[0]
 d2goal[0] = error
