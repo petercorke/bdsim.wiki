@@ -15,13 +15,13 @@ We create blocks using this object's factory methods.  For example
 <class 'bdsim.blocks.functions.Gain'>
 ```
 
-returns a block of class `Gain` which has the class hierarchy `Block` &larr; `Function` &larr; `Gain`.
+returns a block of class `Gain` which has the class hierarchy `Gain` &rarr; `FunctionBlock` &rarr; `Block`.
 
 Blocks belong to one of four main subclasses:
 
 # Sources
 
-Source blocks (`Block` &larr; `Source`) have an output, but no inputs.
+Source blocks (subclass of `SourceBlock` &rarr; `Block`) have an output, but no inputs.
 
 | Name | Description |
 |------|-------------|
@@ -33,7 +33,7 @@ Source blocks (`Block` &larr; `Source`) have an output, but no inputs.
 
 # Sinks
 
-Sink blocks (`Block` &larr; `Sink`) have inputs, but no outputs.
+Sink blocks (subclass of `SinkBlock` &rarr; `Block`) have inputs, but no outputs.
 
 | Name | Description |
 |------|-------------|
@@ -44,7 +44,7 @@ Sink blocks (`Block` &larr; `Sink`) have inputs, but no outputs.
 
 # Functions
 
-Function blocks  (`Block` &larr; `Function`) have inputs and outputs and perform some linear or non-linear operation.
+Function blocks (subclass of `FunctionBlock` &rarr; `Block`) have inputs and outputs and perform some linear or non-linear operation.
 
 | Name | Description |
 |------|-------------|
@@ -58,7 +58,7 @@ Function blocks  (`Block` &larr; `Function`) have inputs and outputs and perform
 
 # Transfers
 
-Transfer blocks  (`Block` &larr; `Transfer`) have inputs and outputs and state and represent differential equations.
+Transfer blocks  (subclass of `TransferBlock` &rarr; `Block`) have inputs and outputs and state and represent differential equations.
 
 | Name | Description |
 |------|-------------|
@@ -68,3 +68,16 @@ Transfer blocks  (`Block` &larr; `Transfer`) have inputs and outputs and state a
 | BICYCLE | Bicycle kinematics as for a car-like vehicle |
 | UNICYCLE | Unicycle kinematics as for a differential-steer vehicle |
 
+# Subsystem
+
+Subsystem blocks (subclass of `SubsystemBlock` &rarr; `Block`) connect a block diagram subsystem to a parent block diagram.
+
+| Name | Description |
+|------|-------------|
+| INPORT | Inputs to the subsystem, like a `SourceBlock` |
+| OUTPORT | Outputs from the subsystem, like a `SinkBlock` |
+| SUBSYSTEM | Represents the subsystem in the parent block diagram, like a `FunctionBlock` |
+
+The inputs to a `SUBSYSTEM` block are the outputs of that subsystem's `INPORT`, and the inputs to the subsystem's `OUTPORT` are the outputs of the `SUBSYSTEM` block.
+
+Unlike Simulink, there is only one input or output block per subsystem, but they can have multiple inputs each.
