@@ -1,6 +1,6 @@
 Using bdsim
 
-- [Adding blocks]()
+- [Adding blocks](https://github.com/petercorke/bdsim/wiki/Adding-blocks)
 - [Connecting blocks](https://github.com/petercorke/bdsim/wiki/Connecting-blocks)
 - [Compiling](https://github.com/petercorke/bdsim/wiki/Compiling)
 - [Running](https://github.com/petercorke/bdsim/wiki/Running)
