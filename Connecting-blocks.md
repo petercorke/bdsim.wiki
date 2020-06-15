@@ -1,6 +1,12 @@
 # Connecting blocks
 
-include block diagram
+We will consider a more complex example here
+
+![RVC Figure 4.4](https://github.com/petercorke/bdsim/blob/master/figs/rvc4_4.png)
+
+which has been hand annotated with the block names to make the codification process a bit easier.
+
+We start by defining each of the blocks, using the same names as we scribbled on the diagram.
 
 ```
 goal = bd.CONSTANT([5, 5])
@@ -44,9 +50,11 @@ bd.connect(mux, error[1])
 which is 17 lines of code.
 
 The first argument is implicitly an output port, and the second argument is implicitly
-an output port.
+an input port.
 
-The arguments can be either blocks or plugs. In the first line, the first argument `goal` is to a block but the method builds a `Plug` for `goal[0]`.  If no index given the first port is assumed.  The second argument `error[0]` is a plug.
+The arguments can be either [blocks or plugs](https://github.com/petercorke/bdsim/wiki/Blocks,-Wires-and-Plugs). In the first line, the first argument `goal` is to a block but the method builds a [`Plug`](https://github.com/petercorke/bdsim/wiki/Blocks,-Wires-and-Plugs#plugs) for `goal[0]`.  If no index given the first port is assumed.  The second argument `error[0]` is a plug..
+
+This format is easy to auto-generate, perhaps from some kind of graphical layout tool.
 
 ### Using multi-connect
 The `connect` method can accept multiple destinations, ie. `connect(src, dest1, dest2, dest3)` which creates 3 wires: src-dest1, src-dest2, src-dest3.
