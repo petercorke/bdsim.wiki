@@ -111,7 +111,7 @@ If the source is a slice, then all the destingations must be a slice.  A block n
 by itself is equivalent to `block[0]` which is a single wire.
 
 
-### Using names
+### Using named ports
 ```
 bd.connect(goal, error[0])
 bd.connect(error, d2goal, h2goal)
