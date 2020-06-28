@@ -98,7 +98,7 @@ bd.connect(h2goal, heading_error[0])
 bd.connect(bike[2], heading_error[1])
 bd.connect(heading_error, hscope, Kh)
 bd.connect(Kh, bike[1])
-bd.connect(bike[0:2], mux[0:2])           # changed
+bd.connect(bike[0:2], mux[0:2])      # changed
 bd.connect(bike[0:3], vplot[0:3])    # changed
 bd.connect(mux, error[1])
 ```
@@ -170,9 +170,9 @@ which is 14 lines of code.  It is not possible to express multi-connections usin
 assignments.  Note that the left-hand side must always be a `Plug`, ie. it must have
 an index or attribute.
 
-### Using assignment and join operator
+### Using implicit connections
 
-This next bit is still bleeding edge...
+We use the `*` operator to indicate implicit wiring
 
 ```
 goal[0] = error[0]
@@ -190,12 +190,55 @@ vplot[0:3] = bike[0:3]
 error[1] = mux
 ```
 which is 13 lines of code.  Instead of connecting `heading_error` to `Kh`, and then
-to `bike.gamma` we have done it inline using the `*` operator.  We could also have chosen to instantiate the `Kh` block inline by:
+to `bike.gamma` we have done it implicitly using the `*` operator.  
+
+We could also have chosen to instantiate the `Kh` block inline by:
 
 ```
 bike.gamma = heading_error * bd.GAIN(4)
 ```
 
-## Errors during wiring
+### Using explicit inputs
+All blocks can accept additional positional arguments which are blocks or plugs that connect to it &ndash; they are given in the input port order.  For example we could write the summation line from above as
+```
+sum = bd.SUM('+-', goal, mux)
+```
+which says that the inputs to the summing junction are `goal` (+) and `mux` (-).
+
+Applying _explicit inputs_, _implicit wiring_, _assignments_ and _named ports_ we can now write our example, block declaration _and_ wiring, as
+
+```
+bike = bd.BICYCLE(x0=[5, 2, 0])
+error = bd.SUM('+-', bd.CONSTANT([5, 5], name='goal'), bd.MUX(2, bike[0:2]), name='sum') 
+bike.v = bd.FUNCTION(lambda d: math.sqrt(d[0]**2 + d[1]**2), error, name='d2goal') * bd.GAIN(0.5, name='Kv')
+h2goal = bd.FUNCTION(lambda d: math.atan2(d[1], d[0]), error, name='h2goal')
+bike.gamma = bd.SUM('+-', h2goal, bike[2], angles=True, name='hsum') * bd.GAIN(4, name='Kh')
+```
+which is just 5 lines of code.
+
+However we have omitted the scopes, since this compact form doesn't conveniently support one-to-many connections. Two of the scopes are easily added using _implicit inputs_
+```
+bd.SCOPE(name='heading', bike.theta)
+bd.VEHICLE(scale=[0, 10], bike[0:3], size=0.7, shape='box', init=background_graphics)
+```
+but the velocity signal we want is an intermediate value within the third line of the first code block in this section.  Of interest is Python 3.8's [controversial](https://hub.packtpub.com/why-guido-van-rossum-quit/) ["walrus operator"](https://docs.python.org/3/whatsnew/3.8.html) written as `:=` and is something like C's assignment expression.
+
+To add the scopes to the above compact code we could write
+```
+bike.v = (velocity := bd.FUNCTION(lambda d: math.sqrt(d[0]**2 + d[1]**2), error, name='d2goal') * bd.GAIN(0.5, name='Kv'))  # walrus
+```
+and then connect a scope to that intermediate value
+```
+bd.SCOPE(name='velocity')
+```
+
+Note that it is not valid to write `x = y := a`, we must write `x = (y := a)`.
+
+## Wiring summary
+There are many ways to express your block diagram in code.  The first form shown is very verbose but easy to write, and also suitable for auto-generated block diagrams.  The final forms are compact and much more like regular programming, with blocks and wires being created under the hood to support the next step of evaluation and simulation.
+
+You can mix and match approaches to suit your own preferences and style.
+
+# Errors during wiring
 
 No errors are checked for during the wiring phase. This happens in the compilation stage.
