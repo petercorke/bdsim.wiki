@@ -27,7 +27,7 @@ Pretty much the same as above.  The ``BlockDiagram`` constructor does access the
 
 |  Argument   | Behaviour |
 |-------------|-----------|
-| sysargs     | ignore command line arguments (default True) |
+| sysargs     | process command line arguments (default True) |
 | graphics    | enable graphics, simulation runs quickly, returns numerical result only (default True) |
 | animation   | enable animation, simulation runs more slowly (default False) |
 # Jupyter
