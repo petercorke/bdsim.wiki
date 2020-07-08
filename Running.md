@@ -2,6 +2,9 @@
 # Standalone Python script
 
 ```
+#!/usr/bin/env python3
+
+import bdsim
  .
  .
 bd.run(10)
