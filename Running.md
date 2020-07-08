@@ -1,4 +1,3 @@
-# Python code within your script
 
 # Standalone Python script
 
@@ -19,4 +18,13 @@ The first line runs the simulation for the specified amount of time.  Graphics b
 
 The second line blocks until either the figures are all closed, or a SIGINT is received.  Without this the program "falls of the end" and the graphics are not seen.
 
+# Python code within your script
+
+Pretty much the same as above.  The ``BlockDiagram`` constructor does access the command line arguments by defaults.  If you use these for your own purposes, in particular use these same flags for your own purpose, then you can set some arguments to the constructor
+
+|  Argument   | Behaviour |
+|-------------|-----------|
+| sysargs     | ignore command line arguments (default True) |
+| graphics    | enable graphics, simulation runs quickly, returns numerical result only (default True) |
+| animation   | enable animation, simulation runs more slowly (default False) |
 # Jupyter
