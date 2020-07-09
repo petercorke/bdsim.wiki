@@ -1,5 +1,6 @@
 Using bdsim
 
+- [Home](Home)
 - [Adding blocks](Adding-blocks)
 - [Connecting blocks](Connecting-blocks)
 - [Compiling](Compiling)
