@@ -32,7 +32,7 @@ which we can express concisely with `bdsim` as (see [`bdsim/examples/eg1.py`](ht
     21	bd.compile()   # check the diagram
     22	bd.report()    # list all blocks and wires
     23	
-    24	bd.run(5)  # simulate for 5s
+    24	out = bd.run(5)  # simulate for 5s
     25	
     26	bd.dotfile('bd1.dot')  # output a graphviz dot file
     27	bd.savefig('pdf')      # save all figures as pdf
@@ -45,7 +45,18 @@ The red block annotations in the diagram are the names of blocks, and have becom
 
 In `bdsim` all wires are point to point, a *one-to-many* connection is implemented by *many* wires.
 
-Ports are designated using Python indexing and slicing notation, for example `sum[0]`.  Whether it is an input or output port depends on context.  Blocks are connected by `connect(from, to_1, to_2, ...)` so an index on the first argument refers to an output port, while on the second (or subsequent) arguments refers to an input port.  If a port has only a single port then no index is required.  
+Ports are designated using Python indexing and slicing notation, for example `sum[0]`.  Whether it is an input or output port depends on context.  Blocks are connected by `connect(from, to_1, to_2, ...)` so an index on the first argument refers to an output port, while on the second (or subsequent) arguments refers to an input port.  If a port has only a single port then no index is required.
+
+The simulation results are in a container object
+
+```
+>>> out
+results:
+t           | ndarray (67,)
+x           | ndarray (67, 1)
+xnames      | list              
+```
+which contains an array of time values, an array of state values, and a list of the names of the state variables.
 
 More details on this Wiki about:
 
