@@ -53,4 +53,4 @@ A wire has attributes:
 
 The top half shows the relevant data structures after a wire is established between two blocks.  The wire object has references to a pair of plugs, and they each reference a block and contain the port number.
 
-The bottom half shows the relevant data structures after compilation.  Output values are propagated from one block to another following the red reference links. `inports` is a list (of `len(nin)`) of back references from the receiving block to the wire that feeds it, and from there back to the source block.  `outports` is a list (of length `len(not)`) of lists, one per output port, of references to all outgoing wires.
+The bottom half shows the relevant data structures after compilation.  Output values are propagated from one block to another following the red reference links, via `Wire` and `Plug` objects. `inports` is a list (of `len(nin)`) of back references (black dashed line) from the receiving block to the wire that feeds it, and from there back to the source block.  `outports` is a list (of length `len(not)`) of lists, one per output port, of references to all outgoing wires.
