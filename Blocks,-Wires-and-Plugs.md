@@ -46,3 +46,11 @@ A wire has attributes:
 
 - `start` the plug that connects to an output, the _start_ of the wire
 - `end` the plug that connects to an input, the _end_ of the wire
+
+# Data structures
+
+![plugs and wires](https://github.com/petercorke/bdsim/raw/master/figs/data_structures.svg)
+
+The top half shows the relevant data structures after a wire is established between two blocks.  The wire object has references to a pair of plugs, and they each reference a block and contain the port number.
+
+The bottom half shows the relevant data structures after compilation.  Output values are propagated from one block to another following the red reference links. `inports` is a list (of `len(nin)`) of back references from the receiving block to the wire that feeds it, and from there back to the source block.  `outports` is a list (of length `len(not)`) of lists, one per output port, of references to all outgoing wires.
