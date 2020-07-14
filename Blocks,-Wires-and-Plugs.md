@@ -4,6 +4,10 @@ The key elements in `bdsim` are blocks, plugs and wires.  They are metaphors for
 
 ![plugs and wires](https://github.com/petercorke/bdsim/raw/master/figs/plugs_and_wires.svg)
 
+The top wire has a single 'conductor'. The bottom wire is a bundle with two 'conductors', it actually gets turned into two single 
+conductor wires.
+                    
+
 ## Blocks
 
 Blocks are created by methods of the `Simulation` object, for example
