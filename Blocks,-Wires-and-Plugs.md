@@ -17,14 +17,14 @@ represents a dynamic model of a vehicle with bicycle kinematics.
 
 This particular block has two input ports and two output ports.  Blocks have many attributes but key ones are:
 
-- `blockclass` either `'sink'`, `'source'`, `'function'` or `'transfer'`
+- `blockclass` either `'sink'`, `'source'`, `'function'`, `'transfer'`, or `'subsystem'`
 - `type` the block type, eg. `'bicycle'` or `'constant'`
 - `nin` number of input ports, would be 0 for a source
 - `nout` number of output ports, would be 0 for a sink
 - `nstates` number of states, 0 for everything except a `Transfer` subclass block
 - `name` the name optionally assigned by the user
 - `x` the state vector, for `Transfer` subclass only, as a numpy array
-- `sim` a reference to the `Simulation` instance in which this block was instantiated
+- `bd` a reference to the `Simulation` instance in which this block was instantiated
 
 ## Plugs
 
@@ -37,7 +37,7 @@ This particular block has two input ports and two output ports.  Blocks have man
 ## Wires
 A wire connects two plugs, or a wire has a plug on each end. Wires don't directly reference blocks, it always via a plug.
 
-A wire has attributes
+A wire has attributes:
 
 - `start` the plug that connects to an output
 - `end` the plug that connects to an input
