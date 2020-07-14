@@ -32,16 +32,17 @@ This particular block has two input ports and two output ports.  Blocks have man
 
 ## Plugs
 
-`bike[0]` is an instance of a `Plug` object which represents a block and a specific port.  It is neither an input or output port, that depends on the context and is determined later.  The `Plug` has attributes:
+`bike[1]` is an instance of a `Plug` object which represents a block and a specific port.  It is neither an input or output port, that depends on the context and is determined later.  The `Plug` has attributes:
 
 - `block` the block it refers to
 - `port` the port on the block
 - `type` has the values `'start'`, `'end'` or `None` (not yet determined), 
 
 ## Wires
-A wire connects two plugs, or a wire has a plug on each end. Wires don't directly reference blocks, it always via a plug.
+A wire connects two plugs, or a wire has a plug on each end. Wires don't directly reference blocks, it is always via a plug.
+A reference like `bike` is actually turned into the plug `block[0]` when it used in a wiring expression, and whether it is a start or end plug depends on the context.
 
 A wire has attributes:
 
-- `start` the plug that connects to an output
-- `end` the plug that connects to an input
+- `start` the plug that connects to an output, the _start_ of the wire
+- `end` the plug that connects to an input, the _end_ of the wire
