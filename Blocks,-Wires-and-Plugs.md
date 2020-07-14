@@ -36,7 +36,7 @@ This particular block has two input ports and two output ports.  Blocks have man
 
 - `block` the block it refers to
 - `port` the port on the block
-- `type` has the values None (not yet determined), `'start'` or `'end'`
+- `type` has the values `'start'`, `'end'` or `None` (not yet determined), 
 
 ## Wires
 A wire connects two plugs, or a wire has a plug on each end. Wires don't directly reference blocks, it always via a plug.
