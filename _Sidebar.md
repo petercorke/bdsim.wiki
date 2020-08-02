@@ -6,11 +6,11 @@ Using bdsim
 - [Compiling](Compiling)
 - [Running](Running)
 - [Figures](Figures)
-
+- [Future & related work](Future-and-related-work)
 Under the hood
 
 - [Blocks, wires and plug](Blocks,-Wires-and-Plugs)
 - [Evaluation](Evaluation)
 - [Writing your own block](Writing-your-own-block)
 
-[Future work](Future-work)
+
