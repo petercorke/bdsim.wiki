@@ -6,7 +6,8 @@ Using bdsim
 - [Compiling](Compiling)
 - [Running](Running)
 - [Figures](Figures)
-- [Future & related work](Future-and-related-work)
+- [Future & related work](Future-&-related-work)
+
 Under the hood
 
 - [Blocks, wires and plug](Blocks,-Wires-and-Plugs)
