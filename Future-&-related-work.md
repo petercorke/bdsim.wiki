@@ -4,7 +4,9 @@ The following packages share some design aims of bdsim
 
 * [PyFlow](https://wonderworks-software.github.io/PyFlow)
 * [BMSpy](https://pythonhosted.org/bms)
+* [PySim](https://pypi.org/project/pysim)
 * [SimuPy](https://simupy.readthedocs.io)
+* [PyLinX](https://github.com/PyLinX-Project/PyLinX)
 * [SimPy](https://realpython.com/simpy-simulating-with-python)
 
 
@@ -22,4 +24,4 @@ Create blocks that wrap OpenCV functions to acquire images and process them with
 
 Create a graphical editor or layout tool
 
-There are some interesting JS editor packages here [https://hackernoon.com/my-top-13-javascript-diagram-libraries-g2a53z6u](https://hackernoon.com/my-top-13-javascript-diagram-libraries-g2a53z6u), not sure how easy to connect them to Python, but  that coupling could be very loose.  In particular have a look at [https://app.diagrams.net/?ref=hackernoon.com](https://app.diagrams.net/?ref=hackernoon.com), I edited a circuit diagram very easily, moved resistors around, wires were nicely layed out horizontal and vertical segments
+There are some interesting JS editor packages here [https://hackernoon.com/my-top-13-javascript-diagram-libraries-g2a53z6u](https://hackernoon.com/my-top-13-javascript-diagram-libraries-g2a53z6u), not sure how easy to connect them to Python, but  that coupling could be very loose.  In particular have a look at [https://app.diagrams.net/?ref=hackernoon.com](https://app.diagrams.net/?ref=hackernoon.com), I edited a circuit diagram very easily, moved resistors around, wires were nicely layed out horizontal and vertical segments.  Also [xcos](https://www.scilab.org/software/xcos).
