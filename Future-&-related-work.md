@@ -1,5 +1,7 @@
 # Related work
 
+The following packages share some design aims of bdsim
+
 * [PyFlow](https://wonderworks-software.github.io/PyFlow)
 * [BMSpy](https://pythonhosted.org/bms)
 * [SimuPy](https://simupy.readthedocs.io)
@@ -15,3 +17,9 @@ Create i/o block that allow BDsim on something like a Raspberry Pi to control ph
 ## Vision
 
 Create blocks that wrap OpenCV functions to acquire images and process them with a set of useful algorithmic blocks.
+
+## Graphical editor
+
+Create a graphical editor or layout tool
+
+There are some interesting JS editor packages here [https://hackernoon.com/my-top-13-javascript-diagram-libraries-g2a53z6u](https://hackernoon.com/my-top-13-javascript-diagram-libraries-g2a53z6u), not sure how easy to connect them to Python, but  that coupling could be very loose.  In particular have a look at [https://app.diagrams.net/?ref=hackernoon.com](https://app.diagrams.net/?ref=hackernoon.com), I edited a circuit diagram very easily, moved resistors around, wires were nicely layed out horizontal and vertical segments
