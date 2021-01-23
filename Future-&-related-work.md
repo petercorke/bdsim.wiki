@@ -18,7 +18,16 @@ Create i/o block that allow BDsim on something like a Raspberry Pi to control ph
 
 ## Vision
 
-Create blocks that wrap OpenCV functions to acquire images and process them with a set of useful algorithmic blocks.
+Create blocks that wrap OpenCV functions to acquire images and process them with a set of useful algorithmic blocks. 
+
+## Integration
+
+Currently there is only support for continuous time systems.  If discrete time capability is added then we need to handle hybrid continuous-discrete time systems which is beyond the capability of integrators in SciPy.  Options include:
+
+* survey of what's out there [here](http://www.stochasticlifestyle.com/comparison-differential-equation-solver-suites-matlab-r-julia-python-c-fortran/)
+* [DifferentialEquation.jl] which is callable from Python, see [diffeqpy](https://github.com/SciML/diffeqpy) and details of [event callbacks](https://diffeq.sciml.ai/stable/features/callback_functions/#callbacks)
+* [CVODE](https://computing.llnl.gov/projects/sundials/cvode) from the Sundials package via the [FMPy](https://github.com/CATIA-Systems/FMPy)
+* port [`odedc`](https://help.scilab.org/docs/6.1.0/en_US/odedc.html) from SciLab.
 
 ## Graphical editor
 
