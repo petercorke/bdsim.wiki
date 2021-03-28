@@ -3,6 +3,7 @@ Using bdsim
 - [Home](Home)
 - [Changes](Changes)
 - [Adding blocks](Adding-blocks)
+- [Block path](Block-path)
 - [Connecting blocks](Connecting-blocks)
 - [Compiling](Compiling)
 - [Running](Running)
@@ -12,6 +13,7 @@ Using bdsim
 Under the hood
 
 - [Blocks, wires and plug](Blocks,-Wires-and-Plugs)
+- [Discrete-time blocks](Discrete-time-blocks)
 - [Evaluation](Evaluation)
 - [Writing your own block](Writing-your-own-block)
 
