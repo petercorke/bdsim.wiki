@@ -1,10 +1,8 @@
 # Summary
 
-This Python package enables modelling and simulation of dynamic systems conceptualized in block diagram form, but represented in terms of Python class and method calls.  Unlike Simulink or LabView we write Python code rather than drawing boxes and wires.  Wires can communicate any Python type such as scalars, lists, numpy arrays, other objects, and even functions.
+This Python package enables modelling and simulation of continuous-time, discrete-time or hybrid dynamic systems.  Systems are conceptualized in block diagram form, but represented in terms of Python class and method calls.  Unlike Simulink or LabView we write Python code rather than drawing boxes and wires.  Wires can communicate any Python type such as scalars, lists, dicts, NumPy arrays, objects, and functions.
 
 # Getting started
-
-
 
 We first sketch the dynamic system we want to simulate as a block diagram, for example this simple first-order system
 
