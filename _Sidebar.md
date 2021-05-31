@@ -10,6 +10,8 @@ Using bdsim
 - [Figures](Figures)
 - [Future & related work](Future-&-related-work)
 
+Using bdedit
+
 Under the hood
 
 - [Blocks, wires and plug](Blocks,-Wires-and-Plugs)
