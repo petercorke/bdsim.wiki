@@ -18,12 +18,16 @@ The `Block` object and its subclasses are key to `bdsim`.
 | ----------- | ----------- | ------- |
 | `new` | at construction | adds a reference to the owning block diagram |
 | `__init__` | at construction | processes common arguments |
+| add_outport | connecting | connect wire to block output port |
+| add_inport | connecting | connect wire to block input port |
 ||||
 | start | simulation startup | initialise the block ready for simulation, report events |
-| check | simulation startup | check validity of key block parameters like number of inputs, outputs, states etc. |
+| check | simulation startup | sanity check block parameters like number of inputs, outputs, states etc. |
 | done| end of simulation | clean up, write files, matplotlib block etc. |
 | step | every integrator time step | save output/state information |
 | output | every integrator iteration | return output of the block based on time, inputs, state |
+|setinput | every integrator iteration | set block port input value |
+|setinputs | every integrator iteration | set all block port input values |
 ||||
 | `__getitem__` | diagram construction | create a plug by wire index or slice |
 | `__getattr__` | diagram construction | create a plug from block port name |
@@ -67,9 +71,10 @@ The `Block` object and its subclasses are key to `bdsim`.
 | _input_names | list of names of input ports, includes LaTeX markup |
 | _output_names | list of names of output ports, includes LaTeX markup |
 | _state_names | list of names of states, includes LaTeX markup |
-| | |
-| | |
-| | |
+| inports| list(nin) of wires connected to input ports |
+| outports| list(nout) of wires connected to output ports |
+| _x | current state vector |
+| _x0 | initial state vector, set at construction time |
 | | |
 | | |
 | | |
