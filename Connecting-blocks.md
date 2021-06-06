@@ -172,7 +172,7 @@ an index or attribute.
 
 ### Using implicit connections
 
-We use the `*` operator to indicate implicit wiring
+We use the `>>` operator to indicate implicit wiring
 
 ```
 goal[0] = error[0]
@@ -184,13 +184,13 @@ vscope[0] = Kv
 heading_error[0] = h2goal
 heading_error[1] = bike[2]
 hscope[0] = heading_error
-bike.gamma = heading_error * Kh   # changed
+bike.gamma = heading_error >> Kh   # changed
 mux[0:2] = bike[0:2]
 vplot[0:3] = bike[0:3]
 error[1] = mux
 ```
 which is 13 lines of code.  Instead of connecting `heading_error` to `Kh`, and then
-to `bike.gamma` we have done it implicitly using the `*` operator.  
+to `bike.gamma` we have done it implicitly using the `>>` operator.  
 
 We could also have chosen to instantiate the `Kh` block inline by:
 
@@ -210,9 +210,9 @@ Applying _explicit inputs_, _implicit wiring_, _assignments_ and _named ports_ w
 ```
 bike = bd.BICYCLE(x0=[5, 2, 0])
 error = bd.SUM('+-', bd.CONSTANT([5, 5], name='goal'), bd.MUX(2, bike[0:2]), name='sum') 
-bike.v = bd.FUNCTION(lambda d: math.sqrt(d[0]**2 + d[1]**2), error, name='d2goal') * bd.GAIN(0.5, name='Kv')
+bike.v = bd.FUNCTION(lambda d: math.sqrt(d[0]**2 + d[1]**2), error, name='d2goal') >> bd.GAIN(0.5, name='Kv')
 h2goal = bd.FUNCTION(lambda d: math.atan2(d[1], d[0]), error, name='h2goal')
-bike.gamma = bd.SUM('+-', h2goal, bike[2], angles=True, name='hsum') * bd.GAIN(4, name='Kh')
+bike.gamma = bd.SUM('+-', h2goal, bike[2], angles=True, name='hsum') >> bd.GAIN(4, name='Kh')
 ```
 which is just 5 lines of code.
 
@@ -221,7 +221,7 @@ However we have omitted the scopes, since this compact form doesn't conveniently
 bd.SCOPE(name='heading', bike.theta)
 bd.VEHICLE(scale=[0, 10], bike[0:3], size=0.7, shape='box', init=background_graphics)
 ```
-but the velocity signal we want is an intermediate value within the third line of the first code block in this section.  Of interest is Python 3.8's [controversial](https://hub.packtpub.com/why-guido-van-rossum-quit/) ["walrus operator"](https://docs.python.org/3/whatsnew/3.8.html) written as `:=` and is something like C's assignment expression.
+but the velocity signal we want is an intermediate value within the third line of the first code block in this section.  We can use Python's new ["walrus operator"](https://docs.python.org/3/whatsnew/3.8.html) written as `:=` which is something like C's assignment expression. (From 3.8 and [controversial](https://hub.packtpub.com/why-guido-van-rossum-quit/).
 
 To add the scopes to the above compact code we could write
 ```
