@@ -3,14 +3,20 @@
 ## 2021-06-06
 
 * arithmetic operators autogenerate blocks
-* `*` operator replaced by `>>` operator, thanks to Cal Hays for both suggestions
-* simple event handling allow more accurate results for discontinuous inputs, eg. STEP block
+* `*` operator replaced by `>>` operator, thanks to [Cal Hays](https://github.com/CallumJHays) for both suggestions
+* simple [event handling](Event-handling) allow more accurate results for discontinuous inputs, eg. STEP block
 * new RAMP and NULL block, the latter useful for testing
+* new DICT block, like a mux but with names, works with ITEM block
 * PRINT block now has better formatting
 * SCOPEXY block has named input ports now: `x` and `y`
 * unit tests working again
 * `len(blockdiagram)` is the number of blocks
+* fix bug with BDSim() being instantiated multiple times
+* new way to schedule execution of blocks, now a [data flow graph](Evaluation)
 * updates to wiki documentation, some documentation polish
+
+
+Coming soon, a GUI-based editor.
 
 ## 2021-03-28  commit 2296858
 
