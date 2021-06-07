@@ -11,7 +11,7 @@
 * SCOPEXY block has named input ports now: `x` and `y`
 * unit tests working again
 * `len(blockdiagram)` is the number of blocks
-* fix bug with BDSim() being instantiated multiple times
+* fix bug with `BDSim()` being instantiated multiple times
 * new way to schedule execution of blocks, now a [data flow graph](Evaluation)
 * updates to wiki documentation, some documentation polish
 
