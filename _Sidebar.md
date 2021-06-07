@@ -15,6 +15,8 @@ Using bdedit
 Under the hood
 
 - [Block methods and attributes](Block-methods-and-attributes)
+- [Event handling](Event-handling)
+- [Discrete time dynamics](Discrete-time-dynamics)
 - [Blocks, wires and plug](Blocks,-Wires-and-Plugs)
 - [Discrete-time blocks](Discrete-time-blocks)
 - [Evaluation](Evaluation)
