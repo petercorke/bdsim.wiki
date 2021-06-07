@@ -14,6 +14,8 @@ For `bdsim` we use a simple workaround where the integration is performed in seg
 * `PIECEWISE`
 * `WAVEFORM` for square and triangular waveforms
 
+## Implementation
+
 At simulation start the `start` method of these blocks computes all the event times, times of discontinuities in their outputs, upto the maximum integration time and pushes them into a priority queue which is part of the `simstate` object
 
 ```
@@ -21,3 +23,9 @@ sim state.declare_event(block, time)
 ```
 
 The `block` declaring the event is provided for debugging and possible future use.
+
+The same mechanism is used to support integration of hybrid [discrete-time systems](Discrete-Time-Systems).
+
+## Future
+
+Events can also be a function of state, but this is beyond the current simplistic implementation.
