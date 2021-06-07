@@ -24,7 +24,7 @@ sim state.declare_event(block, time)
 
 The `block` declaring the event is provided for debugging and possible future use.
 
-The same mechanism is used to support integration of hybrid [discrete-time systems](Discrete-Time-Systems).
+The same mechanism is used to support integration of hybrid [discrete-time systems](Discrete-Time-Dynamics).
 
 ## Future
 
