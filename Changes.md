@@ -1,5 +1,17 @@
 # Changes
 
+## 2021-06-06
+
+* arithmetic operators autogenerate blocks
+* `*` operator replaced by `>>` operator, thanks to Cal Hays for both suggestions
+* simple event handling allow more accurate results for discontinuous inputs, eg. STEP block
+* new RAMP and NULL block, the latter useful for testing
+* PRINT block now has better formatting
+* SCOPEXY block has named input ports now: `x` and `y`
+* unit tests working again
+* `len(blockdiagram)` is the number of blocks
+* updates to wiki documentation, some documentation polish
+
 ## 2021-03-28  commit 2296858
 
 ### Major syntax change. 
