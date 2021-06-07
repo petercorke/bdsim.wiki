@@ -1,4 +1,4 @@
-Using bdsim
+### Using bdsim
 
 - [Home](Home)
 - [Changes](Changes)
@@ -10,9 +10,9 @@ Using bdsim
 - [Figures](Figures)
 - [Future & related work](Future-&-related-work)
 
-Using bdedit
+### Using bdedit
 
-Under the hood
+### Under the hood
 
 - [Block methods and attributes](Block-methods-and-attributes)
 - [Event handling](Event-handling)
