@@ -13,14 +13,14 @@ conductor wires.
 
 ## Blocks
 
-Blocks are created by methods of the `Simulation` object, for example
+Blocks are created by factory methods of a `BlockDiagram` object, for example
 
 ```
 bike = bd.BICYCLE(x0=[5, 2, 0])
 ```
 
 represents a dynamic model of a vehicle with bicycle kinematics.
-`bike` an instance of a `_Bicycle` class which is a subclass of `Transfer` (transfer function or stateful block) which is a subclass of `Block`.
+`bike` an instance of a `Bicycle` class which is a subclass of `Transfer` (transfer function or stateful block) which is a subclass of `Block`.
 
 This particular block has two input ports and two output ports.  Blocks have many attributes but key ones are:
 
