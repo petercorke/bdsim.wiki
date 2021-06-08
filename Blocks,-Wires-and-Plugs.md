@@ -1,4 +1,7 @@
+![plugs and wires](https://github.com/petercorke/bdsim/raw/master/figs/ENIAC.jpg)
+
 # Blocks, Wires and Plugs
+
 
 The key elements in `bdsim` are blocks, plugs and wires.  They are metaphors for physical plug-board wiring as shown below.
 
