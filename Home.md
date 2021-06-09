@@ -33,15 +33,12 @@ which we can express concisely with `bdsim` as (see [`bdsim/examples/eg1.py`](ht
     20	
     21	bd.compile()   # check the diagram
     22	bd.report()    # list all blocks and wires
-    23	
-    24	out = bd.run(5)  # simulate for 5s
-    25	
-    26	bd.dotfile('bd1.dot')  # output a graphviz dot file
-    27	bd.savefig('pdf')      # save all figures as pdf
-    28	
-    29	bd.done()
+    23
+    24  out = sim.run(bd, 5)   # simulate for 5s
+    26
+    27  bd.done()
 ```
-which is just 18 lines of code.
+which is just 16 executable lines of code.
 
 The red block annotations in the diagram are the names of blocks, and have become names of instances of object that represent those blocks.  The blocks can also have names which are used in diagnostics and as labels in plots.
 
