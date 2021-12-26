@@ -3,7 +3,7 @@ The first step is to create a `Simulation` object instance
 ```
 import bdsim
 
-bd = bdsim.Simulation()
+bd = bdsim.BDSim()
 ```
 which loads blocks from a number of modules in the `bdsim/blocks` folder.
 
