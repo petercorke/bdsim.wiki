@@ -90,6 +90,7 @@ Connection blocks (subclass of `FunctionBlock` &rarr; `Block`) manipulate vector
 |------|-------------|
 | MUX | concatenate signals into a vector signal |
 | DEMUX | split a vector signal to individual signals |
+| DICT | convert input signals to a dict of signals |
 | ITEM | select specific item from a dict signal |
 
 Subsystem blocks (subclass of `SubsystemBlock` &rarr; `Block`) connect a block diagram subsystem to a parent block diagram.
