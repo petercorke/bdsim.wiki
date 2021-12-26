@@ -7,7 +7,7 @@
 - [Connecting blocks](Connecting-blocks)
 - [Compiling](Compiling)
 - [Running](Running)
-- [Discrete-time systems](Discrete-time-systems)
+- [Discrete-time blocks](Discrete-time-blocks)
 - [Figures](Figures)
 - [Future & related work](Future-&-related-work)
 
