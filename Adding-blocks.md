@@ -25,24 +25,28 @@ Blocks belong to one of four main subclasses:
 
 # Sources
 
-Source blocks (subclass of `SourceBlock` &rarr; `Block`) have an output, but no inputs.
+[Source blocks](https://petercorke.github.io/bdsim/bdsim.blocks.html#module-bdsim.blocks.sources) (subclass of `SourceBlock` &rarr; `Block`) have an output, but no inputs.
 
 | Name | Description |
 |------|-------------|
 | CONSTANT | A constant of any type |
-| WAVEFORM | sine, square or triangle function of time |
-| STEP | a step (Heaviside) function of time |
 | PIECEWISE | a piecewise constant function of time |
+| RAMP | a linear ramp with a start time |
+| STEP | a step (Heaviside) function of time |
+| TIME | time since start of simulation |
+| WAVEFORM | sine, square or triangle function of time |
 
 
 # Sinks
 
-Sink blocks (subclass of `SinkBlock` &rarr; `Block`) have inputs, but no outputs.
+[Sink blocks](https://petercorke.github.io/bdsim/bdsim.blocks.html#module-bdsim.blocks.sinks) (subclass of `SinkBlock` &rarr; `Block`) have inputs, but no outputs.
 
 | Name | Description |
 |------|-------------|
+| NULL | discards all data |
 | PRINT | Print value to console |
 | STOP | Stop simulation when condition is true |
+| WATCH | Add input to the watch list |
 | SCOPE | Plot signals as function of time |
 | SCOPEXY | Plot one signal against another |
 | VEHICLE | 2D animation of ground vehicle motion |
@@ -50,30 +54,60 @@ Sink blocks (subclass of `SinkBlock` &rarr; `Block`) have inputs, but no outputs
 
 # Functions
 
-Function blocks (subclass of `FunctionBlock` &rarr; `Block`) have inputs and outputs and perform some linear or non-linear operation.
+[Function blocks](https://petercorke.github.io/bdsim/bdsim.blocks.html#module-bdsim.blocks.functions) (subclass of `FunctionBlock` &rarr; `Block`) have inputs and outputs and perform some linear or non-linear operation.
 
 | Name | Description |
 |------|-------------|
-| GAIN | multiply input by constant, any of input or constant can be numpy arrays |
-| SUM | addition and subtraction of signals |
-| PROD | multiplication and division of signals |
 | CLIP | limit signal values |
 | FUNCTION | apply Python function to inputs |
+| GAIN | multiply input by constant, any of input or constant can be numpy arrays |
 | INTERPOLATE | 1D interpolation of data |
+| PROD | multiplication and division of signals |
+| SUM | addition and subtraction of signals |
+
+
+# Linear algebra
+
+[Linear algebra blocks](https://petercorke.github.io/bdsim/bdsim.blocks.html#module-bdsim.blocks.linalg)  (subclass of `FunctionBlock` &rarr; `Block`) have inputs and outputs.
+
+| Name | Description |
+|------|-------------|
+| COND | matrix condition number |
+| DET | matrix determinant |
+| FLATTEN | flatten matrix to 1D array |
+| INVERSE | matrix inverse |
+| NORM | vector norm |
+| SLICE1 | slice of 1D array |
+| SLICE2 | slice of 2D array |
+| TRANSPOSE | matrix transpose |
 
 # Transfers
 
-Transfer blocks  (subclass of `TransferBlock` &rarr; `Block`) have inputs and outputs and state and represent differential equations.
+[Transfer blocks](https://petercorke.github.io/bdsim/bdsim.blocks.html#module-bdsim.blocks.transfers)  (subclass of `TransferBlock` &rarr; `Block`) have inputs and outputs and state and represent differential equations.
 
 | Name | Description |
 |------|-------------|
 | INTEGRATOR | integration of input signals |
-| LTI_SS | dynamic system described in state-space form |
 | LTI_SISO | dynamic system described in transfer-function form |
+| LTI_SS | dynamic system described in state-space form |
+| POSEINTEGRATOR | integrate spatial velocity to pose |
+
+# Discrete-time transfers
+
+[Transfer blocks](https://petercorke.github.io/bdsim/bdsim.blocks.html#module-bdsim.blocks.discrete)  (subclass of `TransferBlock` &rarr; `Block`) have inputs and outputs and state and represent continuous-time differential equations.
+
+| Name | Description |
+|------|-------------|
+| DINTEGRATOR | integration of input signals |
+| DPOSEINTEGRATOR | integrate spatial velocity to pose |
+| ZOH | zero-order hold |
+
+
+
 
 # Robot models
 
-Transfer blocks  (subclass of `TransferBlock` &rarr; `Block`) have inputs and outputs and state and represent differential equations.
+Transfer blocks  (subclass of `TransferBlock` &rarr; `Block`) have inputs and outputs and state and represent discrete-time differential equations.
 
 | Name | Description |
 |------|-------------|
