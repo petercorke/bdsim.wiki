@@ -2,6 +2,11 @@ The JSON file can only define block parameters that are simple types.  For more 
 
 # Running from the command line
 
+Write a Python script that will:
+
+  * setup the runtime environment
+  * load the model using `bdload`
+  * run the model using `run`
 
 # Running from inside bbedit
 
@@ -18,4 +23,4 @@ If the model requires instantiation of objects before it can be run, it should i
   * setup the runtime environment
   * load the model, specified by the script argument, using `bdload`.
  and run it.  Standard `bdsim` options can be given to control graphics, animation, runtime etc.
-  * run the model
+  * run the model using `run`
