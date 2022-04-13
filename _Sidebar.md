@@ -14,6 +14,7 @@
 
 ### .bd files
 - [.bd files](.bd-files)
+- [supporting code for .bd file](main-block)
 - [.bd file internals](.bd-file-internals)
 
 ### Using bdedit
