@@ -11,6 +11,11 @@
 - [Figures](Figures)
 - [Future & related work](Future-&-related-work)
 
+
+### .bd files
+- [.bd files](bd-files)
+- [.bd file internals](bd-file-internals)
+
 ### Using bdedit
 
 ### Under the hood
