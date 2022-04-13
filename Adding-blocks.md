@@ -23,7 +23,9 @@ which has the class hierarchy `Gain` &rarr; `FunctionBlock` &rarr; `Block`.
 
 Blocks belong to one of four main subclasses:
 
-# Sources
+# Standard blocks
+
+## Sources
 
 [Source blocks](https://petercorke.github.io/bdsim/bdsim.blocks.html#module-bdsim.blocks.sources) (subclass of `SourceBlock` &rarr; `Block`) have an output, but no inputs.
 
@@ -37,7 +39,7 @@ Blocks belong to one of four main subclasses:
 | WAVEFORM | sine, square or triangle function of time |
 
 
-# Sinks
+## Sinks
 
 [Sink blocks](https://petercorke.github.io/bdsim/bdsim.blocks.html#module-bdsim.blocks.sinks) (subclass of `SinkBlock` &rarr; `Block`) have inputs, but no outputs.
 
@@ -52,7 +54,7 @@ Blocks belong to one of four main subclasses:
 | VEHICLE | 2D animation of ground vehicle motion |
 | MULTIROTORPLOT | 3D animation of multi-rotor motion |
 
-# Functions
+## Functions
 
 [Function blocks](https://petercorke.github.io/bdsim/bdsim.blocks.html#module-bdsim.blocks.functions) (subclass of `FunctionBlock` &rarr; `Block`) have inputs and outputs and perform some linear or non-linear operation.
 
@@ -66,7 +68,7 @@ Blocks belong to one of four main subclasses:
 | SUM | addition and subtraction of signals |
 
 
-# Linear algebra
+## Linear algebra
 
 [Linear algebra blocks](https://petercorke.github.io/bdsim/bdsim.blocks.html#module-bdsim.blocks.linalg)  (subclass of `FunctionBlock` &rarr; `Block`) have inputs and outputs.
 
@@ -81,7 +83,7 @@ Blocks belong to one of four main subclasses:
 | SLICE2 | slice of 2D array |
 | TRANSPOSE | matrix transpose |
 
-# Transfers
+## Transfers
 
 [Transfer blocks](https://petercorke.github.io/bdsim/bdsim.blocks.html#module-bdsim.blocks.transfers)  (subclass of `TransferBlock` &rarr; `Block`) have inputs and outputs and state and represent differential equations.
 
@@ -92,7 +94,7 @@ Blocks belong to one of four main subclasses:
 | LTI_SS | dynamic system described in state-space form |
 | POSEINTEGRATOR | integrate spatial velocity to pose |
 
-# Discrete-time transfers
+## Discrete-time transfers
 
 [Transfer blocks](https://petercorke.github.io/bdsim/bdsim.blocks.html#module-bdsim.blocks.discrete)  (subclass of `TransferBlock` &rarr; `Block`) have inputs and outputs and state and represent continuous-time differential equations.
 
@@ -102,23 +104,9 @@ Blocks belong to one of four main subclasses:
 | DPOSEINTEGRATOR | integrate spatial velocity to pose |
 | ZOH | zero-order hold |
 
+## Connections
 
-
-
-# Robot models
-
-Transfer blocks  (subclass of `TransferBlock` &rarr; `Block`) have inputs and outputs and state and represent discrete-time differential equations.
-
-| Name | Description |
-|------|-------------|
-| BICYCLE | Bicycle kinematics as for a car-like vehicle |
-| UNICYCLE | Unicycle kinematics |
-| DIFFSTEER | Differential-steer kinematics with wheel speed inputs |
-| MULTIROTOR | Dynamics of a multi-rotor drone |
-
-# Connections
-
-Connection blocks (subclass of `FunctionBlock` &rarr; `Block`) manipulate vector and dict signals.
+[Connection blocks](https://petercorke.github.io/bdsim/bdsim.blocks.html#module-bdsim.blocks.connections) (subclass of `FunctionBlock` &rarr; `Block`) manipulate vector and dict signals.
 
 | Name | Description |
 |------|-------------|
@@ -138,3 +126,29 @@ Subsystem blocks (subclass of `SubsystemBlock` &rarr; `Block`) connect a block d
 The inputs to a `SUBSYSTEM` block are the outputs of that subsystem's `INPORT`, and the inputs to the subsystem's `OUTPORT` are the outputs of the `SUBSYSTEM` block.
 
 Unlike Simulink, there is only one input or output block per subsystem, but they can have multiple inputs each.
+
+# External block sets
+
+## Robotics
+
+# Robot models
+
+[Robot blocks](https://petercorke.github.io/bdsim/bdsim.blocks.html#robot-blocks).
+
+| Name | Description |
+|------|-------------|
+| ARMPLOT | Animate robot arm using Matplotlib |
+| CTRAJ | Cartesian trajectory |
+| CIRCLEPATH | circular trajectory |
+| DELTA2TR | spatial displacement to SE(3) |
+| FDYN | manipulator forward dynamics |
+| FDYN_X | manipulator forward dynamics in task space |
+| FKINE | manipulator forward kinematics trajectory |
+| GRAVLOAD | manipulator forward kinematics trajectory |
+| BICYCLE | Bicycle kinematics as for a car-like vehicle |
+| UNICYCLE | Unicycle kinematics |
+| DIFFSTEER | Differential-steer kinematics with wheel speed inputs |
+| MULTIROTOR | Dynamics of a multi-rotor drone |
+
+## Machine Vision
+
