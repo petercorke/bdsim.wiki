@@ -13,8 +13,8 @@
 
 
 ### .bd files
-- [.bd files](bd-files)
-- [.bd file internals](bd-file-internals)
+- [.bd files](.bd-files)
+- [.bd file internals](.bd-file-internals)
 
 ### Using bdedit
 
