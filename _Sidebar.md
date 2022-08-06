@@ -9,7 +9,7 @@
 - [Running](Running)
 - [Discrete-time blocks](Discrete-time-blocks)
 - [Figures](Figures)
-- [Real time](Real-time)
+- [Real time control](Real-time-control)
 - [Future & related work](Future-&-related-work)
 
 
