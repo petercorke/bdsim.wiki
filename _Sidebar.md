@@ -7,6 +7,7 @@
 - [Connecting blocks](Connecting-blocks)
 - [Compiling](Compiling)
 - [Running](Running)
+- [Runtime options](Runtime-options)
 - [Discrete-time blocks](Discrete-time-blocks)
 - [Figures](Figures)
 - [Real time control](Real-time-control)
