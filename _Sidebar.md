@@ -21,6 +21,8 @@
 
 ### Using bdedit
 
+- [PID control](PID-control)
+
 ### Under the hood
 
 - [Block methods and attributes](Block-methods-and-attributes)
