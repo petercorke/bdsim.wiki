@@ -20,7 +20,7 @@ bd.connect(pid_deriv[0], pid_sum[1])
 bd.connect(pid_integrator[0], pid_sum[2])
 ```
 
-The derivative block also poses a challenge.  The required transfer function $Ds$ is not [_proper_ or non-causal](https://en.wikipedia.org/wiki/Proper_transfer_function) since the order of the numerator exceeds that of the denominator.  A common way to get around this is to add a first-order smoothing filter and
+The derivative block also poses a challenge, and the `DERIV` block used above is hypothetical -- it does exist (yet).  The required transfer function $Ds$ is not [_proper_ or non-causal](https://en.wikipedia.org/wiki/Proper_transfer_function) since the order of the numerator exceeds that of the denominator.  A common way to get around this is to add a first-order smoothing filter and
 write instead 
 
 $$
