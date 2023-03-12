@@ -24,36 +24,36 @@ The derivative block also poses a challenge, and the `DERIV` block used above is
 write instead 
 
 $$
-\frac{Ds}{\alpha s + 1}
+\frac{Ds}{s/\alpha  + 1}
 $$
 
-where the filter pole is set above the dominant poles of the plant.  The first-order filter serves a useful purpose of smoothing the derivative which is typically a noise-enhancing operation.  However this transfer function cannot be implemented in `bdsim` because it has direct feed through.  We can see that by rewriting the transfer function
+where the filter pole ($s=-\alpha$) is set above the dominant poles of the plant.  The first-order filter serves a useful purpose of smoothing the derivative which is typically a noise-enhancing operation.  However this transfer function cannot be implemented in `bdsim` because it has direct feed through.  We can see that by rewriting the transfer function
 
 $$
-\frac{Ds}{\alpha s + 1} = 1 + \frac{(D - \alpha)s - 1}{\alpha s + 1}
+\frac{Ds}{s/\alpha  + 1} = 1 + \frac{(D - 1/\alpha)s - 1}{s/\alpha + 1}
 $$
 
 We could implement the second term as an LTI SISO transfer function, and incorporate the $1$ into the proportional term.
 Alternatively we could rewrite the transfer function of the derivative term 
 
 $$
-\frac{Y(s)}{U(s)} = \frac{Ds}{\alpha s + 1}
+\frac{Y(s)}{U(s)} = \frac{Ds}{s / \alpha  + 1}
 $$
 
 as
 
 $$
-Y = \frac{1}{\alpha} \left( D u - \frac{Y}{s} \right)
+Y = \alpha \left( D u - \frac{Y}{s} \right)
 $$
 
 which we can embody as a simple block diagram
 
-<img width="400" alt="derviv-block-diagram" src="https://user-images.githubusercontent.com/11801682/224519416-a19c2a8b-f55e-4967-a5f3-36447ca828ea.png">
+<img width="400" alt="Screenshot 2023-03-13 at 8 44 52 am" src="https://user-images.githubusercontent.com/11801682/224578472-331d82bb-dc46-48d0-b19f-9613d20c86bb.png">
 
 which is sometimes known as a complementary filter.  This cannot be implemented in a single block, but it could be implemented as part of a block diagram or as a subsystem.  This way we sidestep the issue of non-proper transfer functions.
 
 Things to do:
 
-* implement a derivative function as a subsystem.  It would be nice if this could be done with a block-like class that subclasses `SubSystemBlock`, this needs investigating and possibly code changes.
+* implement a derivative function as a subsystem.  `blocks/transfers.py` on master branch now contains an experimental `DERIV` block.
 * implement a PID controller as a subsystem. Same comments as above.
 * allow `bdsim` to support transfer functions with feed through (hard)
