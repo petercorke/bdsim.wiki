@@ -22,6 +22,7 @@
 ### Using bdedit
 
 - [PID control](PID-control)
+- [Coding patterns](Coding-patterns)
 
 ### Under the hood
 
