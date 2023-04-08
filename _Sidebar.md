@@ -11,6 +11,7 @@
 - [Discrete-time blocks](Discrete-time-blocks)
 - [Figures](Figures)
 - [Real time control](Real-time-control)
+- [Creating a new block](Creating-a-new-block)
 - [Future & related work](Future-&-related-work)
 
 
