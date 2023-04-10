@@ -33,6 +33,6 @@
 - [Blocks, wires and plug](Blocks,-Wires-and-Plugs)
 - [Discrete-time blocks](Discrete-time-blocks)
 - [Evaluation](Evaluation)
-- [Writing your own block](Writing-your-own-block)
+- [Runtimes and simulator state](Runtimes-and-simulator-state)
 
 
