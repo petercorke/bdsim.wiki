@@ -201,18 +201,25 @@ bike.gamma = heading_error * bd.GAIN(4)
 ### Using explicit inputs
 All blocks can accept additional positional arguments which are blocks or plugs that connect to it &ndash; they are given in the input port order.  For example we could write the summation line from above as
 ```
-sum = bd.SUM('+-', goal, mux)
+sum = bd.SUM('+-', inputs=(goal, mux))
 ```
 which says that the inputs to the summing junction are `goal` (+) and `mux` (-).
+
+In early versions of `bdsim` this could be written more compactly as 
+```
+sum = bd.SUM('+-', goal, mux)
+```
+but this required custom code in every block, whereas the `inputs` option allows all that logic to pushed off to the `Block` constructor.
+A compromise might be for simple arithmetic blocks like `SUM`, `PROD` and `GAIN` to support this syntax but that would introduce inconsistency which is probably not worth it.  Support for this old syntax is being progressively removed. 
 
 Applying _explicit inputs_, _implicit wiring_, _assignments_ and _named ports_ we can now write our example, block declaration _and_ wiring, as
 
 ```
 bike = bd.BICYCLE(x0=[5, 2, 0])
-error = bd.SUM('+-', bd.CONSTANT([5, 5], name='goal'), bd.MUX(2, bike[0:2]), name='sum') 
-bike.v = bd.FUNCTION(lambda d: math.sqrt(d[0]**2 + d[1]**2), error, name='d2goal') >> bd.GAIN(0.5, name='Kv')
-h2goal = bd.FUNCTION(lambda d: math.atan2(d[1], d[0]), error, name='h2goal')
-bike.gamma = bd.SUM('+-', h2goal, bike[2], angles=True, name='hsum') >> bd.GAIN(4, name='Kh')
+error = bd.SUM('+-', inputs=(bd.CONSTANT([5, 5], name='goal'), bd.MUX(2, bike[0:2])), name='sum') 
+bike.v = bd.FUNCTION(lambda d: math.sqrt(d[0]**2 + d[1]**2), inputs=(error,), name='d2goal') >> bd.GAIN(0.5, name='Kv')
+h2goal = bd.FUNCTION(lambda d: math.atan2(d[1], d[0]), inputs=(error,), name='h2goal')
+bike.gamma = bd.SUM('+-', inputs=(h2goal, bike[2]), angles=True, name='hsum') >> bd.GAIN(4, name='Kh')
 ```
 which is just 5 lines of code.
 
