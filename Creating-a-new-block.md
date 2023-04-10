@@ -26,3 +26,21 @@ Each block class must provide a number of methods:
 - `__init__` invoked when the block is created.  Invoking `bd.WAVEFORM(...)` invokes the constructor `__init__(...)` of the `Waveform` class.
 - `update` 
 - `deriv`
+
+# Wrapping up
+
+## Create an icon for `bdedit`
+
+See the [documentation](https://github.com/petercorke/bdsim/tree/master/bdsim/blocks/Icons) in the `blocks/Icons` folder
+
+## Create unit tests
+
+Unit tests are important.  Have a look at the tests in the `tests` folder.  You can instantiatiate your block and use the `T_xxx` methods to evaluate its performance.
+
+## Add docstrings
+
+Docstrings are important for several reasons:
+
+- let the code reader know what the block is doing
+- provide hinting inside the IDE.
+- provide key data structures to `bdedit` which it uses for input validation
