@@ -65,6 +65,16 @@ Every class must provide several methods:
 During block diagram network evaluation the blocks are executed in order according to a schedule which ensures that their inputs have been
 computed by other blocks and are available as `self.input(i)` where `i` is the input port number, or as a list `self.inputs` ordered by input port number.
 
+## `blockargs`, optional block parameters 
+
+Common to all blocks and handled by the superclass constructor include:
+
+- `name` the block name
+- `onames` a tuple of names for output ports, can be `mathtext` format
+- `inames` a tuple of names for input ports, can be `mathtext` format
+- `snames`a tuple of names for states, can be `mathtext` format
+- `pos` the position of the block in a graphical representation
+
 # Writing your own block
 
 The first important decision is to decide what type of block you are creating, as per the list above.
@@ -101,28 +111,72 @@ Use a signature line like
 
 where the ellipsis represents your block's parameters.  `blockargs` are standard parameters that are handled by the superclass constructor.  These parameters include `nin` and `nout` which can be used to dynamically set the number of block inputs and outputs.
 
+This method should do the following:
 
-## Optional block parameters
+- validate the passed parameters
+- save those that are required for execution time as attributes of the object.  Do not use attribute names with underscore prefixes since that namespace is reserved for `bdsim`.  You may also wish to stash other data at this time
 
-Common to all blocks and handled by the superclass constructor include:
+## Create the working part of your block
 
-- `name` the block name
-- `onames` a tuple of names for output ports, can be `mathtext` format
-- `inames` a tuple of names for input ports, can be `mathtext` format
-- `snames`a tuple of names for states, can be `mathtext` format
-- `pos` the position of the block in a graphical representation
+The method you need to create will depend on the type of block you are creating.  For a:
 
-# Wrapping up
+- `SourceBlock` or `FunctionBlock` it will be called `output`
+- `SinkBlock` it will be called `step`
+- `TranferBlock` you will need to create an `output` method and a `deriv` method
 
-## Create an icon for `bdedit`
+### `output` method
+
+For `SourceBlock`, `FunctionBlock`, or `TranferBlock` compute the block's output port values $y = f(x, u, t)$ where $x$ is the state (`TransferBlock` only), $u$ is the input, and $t$ is time.  
+
+```
+    def output(self, t):
+```
+
+* The inputs are available as `self.input(i)` where `i` is the input port number, or as a list `self.inputs` ordered by input port number.
+* The state vector of this block is available in the attribute `_x` as a 1D Numpy array.
+* Block parameters are available as attributes of `self` created by the `__init__` method
+
+The method must return a list of output port values.  For a single-output block it must return a list with a single element.
+
+### `step` method
+
+For `SinkBlock` only, since it has no outputs.
+
+```
+    def step(self, t):
+```
+
+* The inputs are available as `self.input(i)` where `i` is the input port number, or as a list `self.inputs` ordered by input port number.
+* Block parameters are available as attributes of `self` created by the `__init__` method
+
+A block of this type has no return value. It typically takes the input and saves it or transmit in some fashion.
+
+### `deriv` method
+
+For `TransferBlock` only.  The dynamics of the block are described generally by $\dot{x} = f(x, u, t)$ where $x$ is the state, $u$ is the input, and $t$ is time.
+
+```
+    def deriv(self, t):
+```
+
+* The inputs are available as `self.input(i)` where `i` is the input port number, or as a list `self.inputs` ordered by input port number.
+* The state vector of this block is available in the attribute `_x` as a 1D Numpy array.
+* Block parameters are available as attributes of `self` created by the `__init__` method
+
+The method must return a 1D Numpy array of the same length as `_x`.
+
+
+## Finishing touches
+
+### Create an icon for `bdedit`
 
 See the [documentation](https://github.com/petercorke/bdsim/tree/master/bdsim/blocks/Icons) in the `blocks/Icons` folder
 
-## Create unit tests
+### Create unit tests
 
 Unit tests are important.  Have a look at the tests in the `tests` folder.  You can instantiatiate your block and use the `T_xxx` methods to evaluate its performance.
 
-## Add docstrings
+### Add docstrings
 
 Docstrings are important for several reasons:
 
