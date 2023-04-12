@@ -129,7 +129,7 @@ The method you need to create will depend on the type of block you are creating.
 For `SourceBlock`, `FunctionBlock`, or `TranferBlock` compute the block's output port values $y = f(x, u, t)$ where $x$ is the state (`TransferBlock` only), $u$ is the input, and $t$ is time.  
 
 ```
-    def output(self, t):
+    def output(self, t=None, simstate=None):
 ```
 
 * The inputs are available as `self.input(i)` where `i` is the input port number, or as a list `self.inputs` ordered by input port number.
@@ -138,12 +138,14 @@ For `SourceBlock`, `FunctionBlock`, or `TranferBlock` compute the block's output
 
 The method must return a list of output port values.  For a single-output block it must return a list with a single element.
 
+The `simstate` parameter is a reference to a grab bag of simulator internal state variables, see [this page for details](https://github.com/petercorke/bdsim/wiki/Runtimes-and-simulator-state).  Some interesting attributes of this object are `simstate.T` the total simulation time, and `simstate.options` which contains all the current option settings.
+
 ### `step` method
 
 For `SinkBlock` only, since it has no outputs.
 
 ```
-    def step(self, t):
+    def step(self, t=None, simstate=None):
 ```
 
 * The inputs are available as `self.input(i)` where `i` is the input port number, or as a list `self.inputs` ordered by input port number.
@@ -156,7 +158,7 @@ A block of this type has no return value. It typically takes the input and saves
 For `TransferBlock` only.  The dynamics of the block are described generally by $\dot{x} = f(x, u, t)$ where $x$ is the state, $u$ is the input, and $t$ is time.
 
 ```
-    def deriv(self, t):
+    def deriv(self, t=None, simstate=None):
 ```
 
 * The inputs are available as `self.input(i)` where `i` is the input port number, or as a list `self.inputs` ordered by input port number.
