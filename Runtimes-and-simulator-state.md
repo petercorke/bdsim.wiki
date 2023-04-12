@@ -6,7 +6,7 @@ To support various operating modes of `bdsim` such as numerical simulation or re
 
 The idea was that the block diagram itself should be agnostic to the run time and blocks just perform numeric operations.  There are a few, but important, exceptions though:
 - for desktop simulation the scope blocks need to display graphs using the windowing system
-- for real-time operations we require blocks that perform input and output in an operating-system-specific way
+- for real-time operations we require blocks that perform input and output in an operating-system-specific way, and perhaps need to access timers and threads.
 
 For those few blocks that do need to know about their operating environment we pass references to a runtime-specific object that holds run time state to the various block methods.
 
@@ -65,7 +65,7 @@ bd.run(sim)
 
 A grab bag of state variables are kept within a simulator state object. In general blocks shouldn't need access to this, but just in case, a references is passed to methods of blocks at run-time as the named parameter `simstate`.  
 
-The state object is specific to the particular run-time.  Key elements for the simulation runtime are:
+The state object is specific to the particular run-time.  Key elements for the simulation runtime `BDSimState` are:
 
 | Attribute | Purpose |
 | --------- | ------- |
@@ -73,4 +73,5 @@ The state object is specific to the particular run-time.  Key elements for the s
 | `.dt`     | fixed time step for simulation |
 | `.options` | `Options` instance with attributes for option values | 
 
+For the realtime runtime the state object is of `BDRealTimeState` type.
 
