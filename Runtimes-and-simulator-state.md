@@ -53,6 +53,16 @@ bd.run(sim)
 ```
 
 
+# State object
 
+A grab bag of state variables are kept within a simulator state object. In general blocks shouldn't need access to this, but just in case, a references is passed to methods of blocks at run-time as the named parameter `simstate`.  
+
+The state object is specific to the particular run-time.  Key elements for the simulation runtime are:
+
+| Attribute | Purpose |
+| --------- | ------- |
+| `.T`      | maximum simulation time |
+| `.dt`     | fixed time step for simulation |
+| `.options` | `Options` instance with attributes for option values | 
 
 
