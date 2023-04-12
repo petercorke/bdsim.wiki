@@ -4,7 +4,9 @@ WORK IN PROGRESS
 
 To support various operating modes of `bdsim` such as numerical simulation or real-time control, the concept of a "run time" has been introduced.  For instance, in a desktop simulation environment the run-time has to deal with command line options, dynamic block loading and Matplotlib display graphics.  For a real-time environment it must deal with threads and clocks.
 
-The idea was that the block diagram itself should be agnostic to the run time and blocks just perform numeric operations.  There are a few, but important, exceptions though:
+The idea was that the block diagram itself should be agnostic to the run time and blocks just perform numeric operations.  Said another way, a simulation knows about the block diagram, but the block diagram doesn't know about its simulation environment.  If this were C code the block diagram would be reentrant.
+
+There are a few, but important, exceptions though:
 - for desktop simulation the scope blocks need to display graphs using the windowing system
 - for real-time operations we require blocks that perform input and output in an operating-system-specific way, and perhaps need to access timers and threads.
 
