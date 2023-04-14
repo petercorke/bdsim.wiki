@@ -129,26 +129,26 @@ The method you need to create will depend on the type of block you are creating.
 For `SourceBlock`, `FunctionBlock`, or `TranferBlock` compute the block's output port values $y = f(x, u, t)$ where $x$ is the state (`TransferBlock` only), $u$ is the input, and $t$ is time.  
 
 ```
-    def output(self, t=None, simstate=None):
+    def output(self, t, inports, x):
 ```
 
-* The inputs are available as `self.input(i)` where `i` is the input port number, or as a list `self.inputs` ordered by input port number.
-* The state vector of this block is available in the attribute `_x` as a 1D Numpy array.
+* The current time is `t` as a float
+* The inputs to the block are available in the list `inputs`
+* The state vector of this block is available as `x` which is a 1D Numpy array.
 * Block parameters are available as attributes of `self` created by the `__init__` method
 
 The method must return a list of output port values.  For a single-output block it must return a list with a single element.
 
-The `simstate` parameter is a reference to a grab bag of simulator internal state variables, see [this page for details](https://github.com/petercorke/bdsim/wiki/Runtimes-and-simulator-state).  Some interesting attributes of this object are `simstate.T` the total simulation time, and `simstate.options` which contains all the current option settings.
-
 ### `step` method
 
-For `SinkBlock` only, since it has no outputs.
+For `SinkBlock` or `GraphicsBlock` only, since it has no outputs.
 
 ```
-    def step(self, t=None, simstate=None):
+    def step(self, t, inports):
 ```
 
-* The inputs are available as `self.input(i)` where `i` is the input port number, or as a list `self.inputs` ordered by input port number.
+* The current time is `t` as a float
+* The inputs to the block are available in the list `inputs`
 * Block parameters are available as attributes of `self` created by the `__init__` method
 
 A block of this type has no return value. It typically takes the input and saves it or transmit in some fashion.
@@ -158,14 +158,15 @@ A block of this type has no return value. It typically takes the input and saves
 For `TransferBlock` only.  The dynamics of the block are described generally by $\dot{x} = f(x, u, t)$ where $x$ is the state, $u$ is the input, and $t$ is time.
 
 ```
-    def deriv(self, t=None, simstate=None):
+    def deriv(self, t, inports, x):
 ```
 
-* The inputs are available as `self.input(i)` where `i` is the input port number, or as a list `self.inputs` ordered by input port number.
-* The state vector of this block is available in the attribute `_x` as a 1D Numpy array.
+* The current time is `t` as a float
+* The inputs to the block are available in the list `inputs`
+* The state vector of this block is available as `x` which is a 1D Numpy array.
 * Block parameters are available as attributes of `self` created by the `__init__` method
 
-The method must return a 1D Numpy array of the same length as `_x`.
+The method must return a 1D Numpy array of the same length as `x`.
 
 
 ## Finishing touches
