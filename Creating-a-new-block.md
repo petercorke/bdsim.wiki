@@ -168,6 +168,20 @@ For `TransferBlock` only.  The dynamics of the block are described generally by 
 
 The method must return a 1D Numpy array of the same length as `x`.
 
+### `next` method
+
+For discrete-time `TransferBlock` only.  The dynamics of the block are described generally by $x_{k+1} = f(x_k, u, t)$ where $x$ is the state, $u$ is the input, and $t$ is time.
+
+```
+    def next(self, t, inports, x):
+```
+
+* The current time is `t` as a float
+* The inputs to the block are available in the list `inputs`
+* The state vector of this block is available as `x` which is a 1D Numpy array.
+* Block parameters are available as attributes of `self` created by the `__init__` method
+
+The method must return a 1D Numpy array of the same length as `x`.
 
 ## Finishing touches
 
