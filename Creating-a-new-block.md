@@ -145,6 +145,10 @@ For `SinkBlock` or `GraphicsBlock` only, since it has no outputs.
 
 ```
     def step(self, t, inports):
+
+        # body in here
+
+        super().step(t, inports)    # last line
 ```
 
 * The current time is `t` as a float
@@ -152,6 +156,8 @@ For `SinkBlock` or `GraphicsBlock` only, since it has no outputs.
 * Block parameters are available as attributes of `self` created by the `__init__` method
 
 A block of this type has no return value. It typically takes the input and saves it or transmit in some fashion.
+
+The last line should call the superclass method, for a graphics block this will update graphics, save animation frames etc.
 
 ### `deriv` method
 
@@ -183,15 +189,31 @@ For discrete-time `TransferBlock` only.  The dynamics of the block are described
 
 The method must return a 1D Numpy array of the same length as `x`.
 
+### `start` method
+
+```
+    def start(self, simstate):
+        super().start(simstate)
+
+        # your code here
+```
+
+The method is passed the runtime state which contains a grab bag of useful references regarding the execution environment of the diagram.
+
+This method is called before simulation commences and generally doesn't need to be implemented.  
+The exception is for graphics blocks that need to get access to the graphic subsystem to create a plot window.  Command line options are available in `simstate.options` and the maximum simulation time is `simstate.T`.  
+
+If other methods need `simstate`, which is pretty rare, then the required references should be stashed as a block instance variable in this method, so that it can be accessed by other methods.
+
 ## Finishing touches
 
 ### Create an icon for `bdedit`
 
-See the [documentation](https://github.com/petercorke/bdsim/tree/master/bdsim/blocks/Icons) in the `blocks/Icons` folder
+See the [documentation](https://github.com/petercorke/bdsim/tree/master/bdsim/blocks/Icons) in the `blocks/Icons` folder.
 
 ### Create unit tests
 
-Unit tests are important.  Have a look at the tests in the `tests` folder.  You can instantiatiate your block and use the `T_xxx` methods to evaluate its performance.
+Unit tests are important.  Have a look at the tests in the `tests` folder.  You can instantiatiate your block and use the `T_xxx` methods to evaluate its performance without having to create a block diagram or runtime.
 
 ### Add docstrings
 
