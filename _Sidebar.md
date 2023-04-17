@@ -5,6 +5,7 @@
 - [Adding blocks](Adding-blocks)
 - [Block path](Block-path)
 - [Connecting blocks](Connecting-blocks)
+- [Subsystems](Subsystems)
 - [Compiling](Compiling)
 - [Running](Running)
 - [Runtime options](Runtime-options)
