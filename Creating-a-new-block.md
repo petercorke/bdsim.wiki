@@ -222,3 +222,6 @@ Docstrings are important for several reasons:
 - let the code reader know what the block is doing
 - provide hinting inside the IDE.
 - provide key data structures to `bdedit` which it uses for input validation
+
+The docstrings should be written in the general format of docstrings for existing blocks.  There is a docstring for the class, and one for the `__init__` method.  For the latter, each parameter should be described in Sphinx format with roles `:param:` and a `:type:`. Some specific syntax used by `bdedit` is [available here](https://github.com/petercorke/bdsim/blob/master/bdsim/bdedit/docstring.md).
+
