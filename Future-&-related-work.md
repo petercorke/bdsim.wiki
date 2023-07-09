@@ -6,7 +6,7 @@ some of these don't make sense now...
 
 # Related work
 
-The following packages share some design aims of bdsim
+The following packages share some design aims of `bdsim`:
 
 * [PyFlow](https://wonderworks-software.github.io/PyFlow)
 * [BMSpy](https://pythonhosted.org/bms)
@@ -15,7 +15,7 @@ The following packages share some design aims of bdsim
 * [PyLinX](https://github.com/PyLinX-Project/PyLinX)
 * [SimPy](https://realpython.com/simpy-simulating-with-python)
 
-Related to bbedit
+Related to `bdedit`:
 
 * [https://hackernoon.com/my-top-13-javascript-diagram-libraries-g2a53z6u](https://hackernoon.com/my-top-13-javascript-diagram-libraries-g2a53z6u)
 * [https://app.diagrams.net/?ref=hackernoon.com](https://app.diagrams.net/?ref=hackernoon.com)
@@ -35,9 +35,14 @@ Create blocks that wrap OpenCV functions to acquire images and process them with
 
 ## Integration
 
-Currently there is only support for continuous time systems.  If discrete time capability is added then we need to handle hybrid continuous-discrete time systems which is beyond the capability of integrators in SciPy.  Options include:
+Currently using a very [standard integrator from SciPy](https://docs.scipy.org/doc/scipy/tutorial/integrate.html) which is being used for continuous and hybrid systems.  There is a rudimentary event system built on top of this, but it would be better to consider any of the following:
 
 * survey of what's out there [here](http://www.stochasticlifestyle.com/comparison-differential-equation-solver-suites-matlab-r-julia-python-c-fortran/)
-* [DifferentialEquation.jl] which is callable from Python, see [diffeqpy](https://github.com/SciML/diffeqpy) and details of [event callbacks](https://diffeq.sciml.ai/stable/features/callback_functions/#callbacks)
+* a [SciPy integrator that supports event functions]
+(https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html#scipy.integrate.solve_ivp).
+* Event functions are described in [Combined continuous/discrete system simulation by use of digital computers](https://www.research-collection.ethz.ch/handle/20.500.11850/137383), F.E.Cellier, ETH Thesis, 1979. DOI: [10.3929/ethz-a-000258490](https://doi.org/10.3929/ethz-a-000258490)
+* [DifferentialEquation.jl](https://docs.sciml.ai/DiffEqDocs/stable) written in Julia which is callable from Python, see [diffeqpy](https://github.com/SciML/diffeqpy) and details of [event callbacks](https://diffeq.sciml.ai/stable/features/callback_functions/#callbacks)
 * [CVODE](https://computing.llnl.gov/projects/sundials/cvode) from the Sundials package via the [FMPy](https://github.com/CATIA-Systems/FMPy)
-* port [`odedc`](https://help.scilab.org/docs/6.1.0/en_US/odedc.html) from SciLab.
+* Port [`odedc`](https://help.scilab.org/docs/2023.1.0/en_US/odedc.html) from Scilab.
+
+A good test of event functions would be to replicate the [dynamics of a bouncing ball](https://au.mathworks.com/help/simulink/slref/simulation-of-a-bouncing-ball.html).
