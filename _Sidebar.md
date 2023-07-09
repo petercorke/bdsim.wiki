@@ -26,7 +26,6 @@
 - [Evaluation](Evaluation)
 - [Runtimes and simulator state](Runtimes-and-simulator-state)
 - [Creating a new block](Creating-a-new-block)
-
 - [Future & related work](Future-&-related-work)
 
 ## Using bdedit
