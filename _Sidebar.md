@@ -13,9 +13,9 @@
 - [Figures](Figures)
 - [Real time control](Real-time-control)
 - [Creating a new block](Creating-a-new-block)
-- [Future & related work](Future-&-related-work)
 - [PID control](PID-control)
 - [Coding patterns](Coding-patterns)
+- [Future & related work](Future-&-related-work)
 
 ### .bd files
 - [.bd files](.bd-files)
