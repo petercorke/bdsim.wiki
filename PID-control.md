@@ -70,3 +70,5 @@ The `PID` block implements this scheme and supports a number of options such as:
 * a reduced controller that leaves out some blocks for the PI or PD cases
 * an integral band, the integrator is only enabled when the error magnitude is below a threshold
 * bounds on the integrator state
+
+See `examples/pid.py` for an example that uses the `PID` block.
