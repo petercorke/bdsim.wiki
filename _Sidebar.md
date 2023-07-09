@@ -12,10 +12,9 @@
 - [Discrete-time blocks](Discrete-time-blocks)
 - [Figures](Figures)
 - [Real time control](Real-time-control)
-- [Creating a new block](Creating-a-new-block)
 - [PID control](PID-control)
 - [Coding patterns](Coding-patterns)
-- [Future & related work](Future-&-related-work)
+
 
 ### Under the hood
 
@@ -26,6 +25,9 @@
 - [Discrete-time blocks](Discrete-time-blocks)
 - [Evaluation](Evaluation)
 - [Runtimes and simulator state](Runtimes-and-simulator-state)
+- [Creating a new block](Creating-a-new-block)
+
+- [Future & related work](Future-&-related-work)
 
 ## Using bdedit
 
