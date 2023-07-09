@@ -1,4 +1,4 @@
-### Using bdsim
+## Using bdsim
 
 - [Home](Home)
 - [Changes](Changes)
@@ -17,15 +17,6 @@
 - [Coding patterns](Coding-patterns)
 - [Future & related work](Future-&-related-work)
 
-### .bd files
-- [.bd files](.bd-files)
-- [Supporting code for .bd file](main-block)
-- [.bd file internals](.bd-file-internals)
-
-### Using bdedit
-
-- [Getting going with PyQt5](getting-going-with-pyqt5)
-
 ### Under the hood
 
 - [Block methods and attributes](Block-methods-and-attributes)
@@ -35,5 +26,16 @@
 - [Discrete-time blocks](Discrete-time-blocks)
 - [Evaluation](Evaluation)
 - [Runtimes and simulator state](Runtimes-and-simulator-state)
+
+## Using bdedit
+
+- [Getting going with PyQt5](getting-going-with-pyqt5)
+
+### .bd files
+- [.bd files](.bd-files)
+- [Supporting code for .bd file](main-block)
+- [.bd file internals](.bd-file-internals)
+
+
 
 
