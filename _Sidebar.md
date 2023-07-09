@@ -14,7 +14,8 @@
 - [Real time control](Real-time-control)
 - [Creating a new block](Creating-a-new-block)
 - [Future & related work](Future-&-related-work)
-
+- [PID control](PID-control)
+- [Coding patterns](Coding-patterns)
 
 ### .bd files
 - [.bd files](.bd-files)
@@ -23,8 +24,7 @@
 
 ### Using bdedit
 
-- [PID control](PID-control)
-- [Coding patterns](Coding-patterns)
+- [Getting going with PyQt5](getting-going-with-pyqt5)
 
 ### Under the hood
 
