@@ -25,10 +25,9 @@ There are *lots* of online resources related to installing and debugging PyQt5, 
 PyQt5 is meant to be cross-platform but running on Apple Silicon is not quite so straightforward.  This is what worked for me:
 
 ```shell
-brew install qt
-brew install pyqt5
+brew install pyqt@5
 ```
-which seems to install it into the `site-packages` folder for all your current python versions.
+which seems to install it into the `site-packages` folder for all your current python versions.  You need to have [brew](https://brew.sh) installed.
 
 To use it, you need to set the python path according to the version of Python you want this to work for. For the case of Python 3.9 and using tcsh/csh write:
 ```
@@ -38,6 +37,7 @@ and for bash write:
 ```
 export PYTHONPATH=/opt/homebrew/opt/pyqt5/lib/python3.9/site-packages
 ```
+The exact path uses depends on where `brew` installs PyQt, but this is the default path.
 
 Test your install by running
 
