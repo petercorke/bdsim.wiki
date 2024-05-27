@@ -1,6 +1,7 @@
 ## Using bdsim
 
 - [Home](Home)
+- [FAQ](FAQ)
 - [Changes](Changes)
 - [Adding blocks](Adding-blocks)
 - [Block path](Block-path)
