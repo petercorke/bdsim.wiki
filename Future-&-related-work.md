@@ -21,6 +21,10 @@ Related to `bdedit`:
 * [https://app.diagrams.net/?ref=hackernoon.com](https://app.diagrams.net/?ref=hackernoon.com)
 * [xcos](https://www.scilab.org/software/xcos)
 
+PyQt5 has some licence issues, and PySide6 has been suggested as an alternative.  Quite some work to make the change, but get the benefit of upgrading to "Qt6".
+
+Perhaps move to a full JS-based editor like [GoJS](https://gojs.net/latest/samples/dynamicPorts.html).
+
 # Future work
 
 ## Hardware 
