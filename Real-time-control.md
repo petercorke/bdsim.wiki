@@ -20,3 +20,9 @@ Everything else behaves the same, but when it comes to line 6 the block diagram 
 This is a soft real-time system, the run time uses `time.sleep` to pause until the next clock event.  This mechanism avoids clock drift but not clock jitter.
 
 To control a physical plant you will need to create blocks to perform the operating system and hardware specific i/o operations.  These could be encoded as new blocks, modelled on the `blocks/source.py` and `blocks/sinks.py`.
+
+# Connecting to the physical world
+
+A serial or network connected Arduino or RaspberryPi is an easy way to go.  For Arduino the popular package [Firmata](https://firmata.github.io/arduino/html/index.html) is one option, or its successor [Telemetrix](https://github.com/MrYsLab/telemetrix).  I've been experimenting with a simpler, but more control oriented, package called [ArduIO](https://github.com/petercorke/arduIO).
+
+Need to create I/O blocks to support these, perhaps one input block whose argument is `Firmata`|`Telemetrix`|`arduIO` or different block libraries: `from arduio import Input, Output`
