@@ -8,6 +8,7 @@ some of these don't make sense now...
 
 The following packages share some design aims of `bdsim`:
 
+* [PathSim](https://github.com/milanofthe/pathsim) A Time-Domain System Simulation Framework for Python
 * [PyFlow](https://wonderworks-software.github.io/PyFlow)
 * [BMSpy](https://pythonhosted.org/bms)
 * [PySim](https://pypi.org/project/pysim)
