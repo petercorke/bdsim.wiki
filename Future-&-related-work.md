@@ -6,7 +6,9 @@ some of these don't make sense now...
 
 # Related work
 
-The following packages share some design aims of `bdsim`:
+## related to `bdsim`
+
+These packages share some of the design aims of `bdsim`:
 
 * [PathSim](https://github.com/milanofthe/pathsim) A Time-Domain System Simulation Framework for Python
 * [PyFlow](https://wonderworks-software.github.io/PyFlow)
@@ -16,15 +18,15 @@ The following packages share some design aims of `bdsim`:
 * [PyLinX](https://github.com/PyLinX-Project/PyLinX)
 * [SimPy](https://realpython.com/simpy-simulating-with-python)
 
-Related to `bdedit`:
+## related to `bdedit`
 
 * [https://hackernoon.com/my-top-13-javascript-diagram-libraries-g2a53z6u](https://hackernoon.com/my-top-13-javascript-diagram-libraries-g2a53z6u)
 * [https://app.diagrams.net/?ref=hackernoon.com](https://app.diagrams.net/?ref=hackernoon.com)
 * [xcos](https://www.scilab.org/software/xcos)
 
-PyQt5 has some licence issues, and PySide6 has been suggested as an alternative.  Quite some work to make the change, but get the benefit of upgrading to "Qt6".
+PyQt5 has some licence issues, and PySide6 has been suggested as an alternative.  Quite some work to make the change, but we would get the benefit of upgrading to "Qt6".
 
-Perhaps move to a full JS-based editor like [GoJS](https://gojs.net/latest/samples/dynamicPorts.html).
+An alternative is to move to a full JS-based editor like [GoJS](https://gojs.net/latest/samples/dynamicPorts.html).
 
 # Future work
 
@@ -38,8 +40,9 @@ Firmata or Telemetrix allow an Arduino to act as an i/o server over WiFi or USB 
 
 Create blocks that wrap OpenCV functions to acquire images and process them with a set of useful algorithmic blocks. 
 
-## Integration
+## Numerical integration
 
+Numerical integration is at the very heart of `bdsim` which essentially turns a block diagram into a first-order differential equation which is integrated over time.
 Currently using a very [standard integrator from SciPy](https://docs.scipy.org/doc/scipy/tutorial/integrate.html) which is being used for continuous and hybrid systems.  There is a rudimentary event system built on top of this, but it would be better to consider any of the following:
 
 * survey of what's out there [here](http://www.stochasticlifestyle.com/comparison-differential-equation-solver-suites-matlab-r-julia-python-c-fortran/)
