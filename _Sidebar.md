@@ -1,6 +1,7 @@
 ## Using bdsim
 
 - [Home](Home)
+- [Control Systems Magazine article](Control-systems-magazine-article)
 - [FAQ](FAQ)
 - [Changes](Changes)
 - [Adding blocks](Adding-blocks)
@@ -12,10 +13,9 @@
 - [Runtime options](Runtime-options)
 - [Discrete-time blocks](Discrete-time-blocks)
 - [Figures](Figures)
-- [Real time control](Real-time-control)
+- [Notebook animation](Notebook-animation)
 - [PID control](PID-control)
 - [Coding patterns](Coding-patterns)
-
 
 ### Under the hood
 
@@ -31,12 +31,23 @@
 
 ## Using bdedit
 
-- [Getting going with PyQt5](getting-going-with-pyqt5)
-
 ### .bd files
 - [.bd files](.bd-files)
 - [Supporting code for .bd file](main-block)
 - [.bd file internals](.bd-file-internals)
+
+## Real-time control
+
+Under development on `feat/realtime` branch
+
+- [Real-time control](Real-time-control)
+  - [Real-time providers](Real-time-providers)
+    - [Real-time provider: Raspberry Pi GPIO](Real-time-provider-rpi)
+    - [Real-time provider: Serial transport](Real-time-provider-serial)
+    - [Real-time provider: TCLab](Real-time-provider-TCLab)
+    - [Real-time provider: Firmata](Real-time-provider-firmata)
+      - [Installing encoder support with Firmata](Firmata-encoder)
+    - [Real-time provider: arduIO](Real-time-provider-arduio)
 
 
 

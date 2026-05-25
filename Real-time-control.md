@@ -1,28 +1,76 @@
-One interesting use case for `bdsim` is for real-time control of physical processes using something like a RaspberryPi.  This opens up interesting possibilities for low-cost controls education. This is only experimental at this stage.
+**Major update: May 2026**
 
-# User code changes
+`bdsim` supports soft real-time control of sampled systems via `BDRealTime`.
+The same block/wire programming model is used as simulation mode, but runtime
+evaluation is aligned to wall clock ticks from one or more `CLOCK` blocks.
 
-The idea is to use a different "run time" which is selected at line 3.
+# Quick start
 
+```python
+from bdsim.realtime import BDRealTime
+
+rt = BDRealTime(io_provider="rpi", toolboxes=False)
+bd = rt.blockdiagram()
+
+clock = bd.clock(0.02, name="clock")
+u = bd.WAVEFORM(wave="square", freq=0.25, min=0.25, max=0.75)
+y = bd.PWMOUT(clock, channel=18, freq=10_000)
+bd.connect(u, y)
+
+bd.compile()
+out = rt.run(bd, tf=30)
 ```
-1  import bdsim
-2
-3  sim = bdsim.BDRealTime(debug='g', graphics=False)  # create real-time system
-4  bd = sim.blockdiagram()  # create an empty block diagram
-5
-6  out = sim.run(bd, T=20)  # simulate for 20s
+
+# What is the **same** as simulation mode
+
+* familiar block diagram factory object
+* you can use all the arithmetic and function blocks like `GAIN`, `SUM`, `FUNCTION`, `MUX`, `DICT` etc.
+* you can use all the sampled-data blocks like `INTEGRATOR_S`, `DERIV_S`, `PID_S`, `LTI_SISO_S` etc.
+
+# What is **different** from simulation mode
+
+- Use `BDRealTime` rather than `BDSim`.
+- Diagram execution is sampled and clocked; no continuous-state integration (no blocks like `INTEGRATOR`, `DERIV`, `PID`, `LTI_SISO`)
+- Use I/O blocks bind to a runtime-selected provider (`rpi`, `serial`, `mock`, ...).
+- No local plotting using `SCOPE` blocks
+
+# Realtime I/O blocks
+
+* `ANALOGIN` input from an analog-to-digital converter (ADC) (int or float)
+* `ANALOGOUT` command output from a digital-to-analog converter (DAC) (int or float)
+* `DIGITALIN` input from a digital line (bool)
+* `DIGITALOUT` output to a digital line (bool)
+* `PWMOUT` output to a pulse-width-modulated output, more common on low-end hardware than a DAC (int or float)
+* `TELEMETRY` stream signals via UDP/JSONL to a `telemetry_client` running on a desktop or laptop for real-time dispay
+
+These I/O blocks are hardware agnostic, the mapping to hardware happens in the I/O provider, see below.
+
+# Timer backends
+
+`BDRealTime.run(..., backend=...)` supports:
+
+- `auto` (default): choose platform backend
+- `gcd`: macOS Grand Central Dispatch timers
+- `thread`: portable thread timers
+- `posix`: scaffold only (not implemented yet)
+
+# Provider status
+
+Current practical status:
+
+- `rpi` provider is the currently used/working hardware path.
+- `serial` provider framework exists; TCLab driver is implemented but not yet
+  hardware-validated in this repo.
+- `firmata` and `arduio` providers are scaffolds/prototypes.
+
+For setup, wiring, and troubleshooting by provider, use:
+
+- [Real-time providers](Real-time-providers)
+
+# Telemetry client
+
+Use `TELEMETRY` in your diagram and run:
+
+```bash
+telemetry-client --listen 0.0.0.0:5001
 ```
-
-Everything else behaves the same, but when it comes to line 6 the block diagram is run without numerical integration.  Instead the diagram is evaluated at every clock tick.  The diagram must contain at least one clock and one discrete-time block such as a `ZOH` or `DINTEGRATOR`.
-
-# Under the hood
-
-This is a soft real-time system, the run time uses `time.sleep` to pause until the next clock event.  This mechanism avoids clock drift but not clock jitter.
-
-To control a physical plant you will need to create blocks to perform the operating system and hardware specific i/o operations.  These could be encoded as new blocks, modelled on the `blocks/source.py` and `blocks/sinks.py`.
-
-# Connecting to the physical world
-
-A serial or network connected Arduino or RaspberryPi is an easy way to go.  For Arduino the popular package [Firmata](https://firmata.github.io/arduino/html/index.html) is one option, or its successor [Telemetrix](https://github.com/MrYsLab/telemetrix).  I've been experimenting with a simpler, but more control oriented, package called [ArduIO](https://github.com/petercorke/arduIO).
-
-Need to create I/O blocks to support these, perhaps one input block whose argument is `Firmata`|`Telemetrix`|`arduIO` or different block libraries: `from arduio import Input, Output`

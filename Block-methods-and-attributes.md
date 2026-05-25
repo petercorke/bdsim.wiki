@@ -4,80 +4,130 @@ The `Block` object and its subclasses are key to `bdsim`.
 
 | Subclass | Purpose |
 | -------- | ------- |
-| `SourceBlock` | data source, outputs only |
-| `SinkBlock` | data sink, inputs only, but not graphical |
-| `GraphicsBlock` | data sink, inputs only, but graphical |
-| `FunctionBlock` | instantaneous function of inputs, no state |
-| `TransferBlock` | transfer function, has dynamics and state |
-| `SubsystemBlock` | represents a subsystem and its connections |
-| `ClockedBlock` | a discrete time block with states |
+| `SourceBlock` | outputs only; source value is a function of parameters and time |
+| `SinkBlock` | inputs only; consumes signals but has no outputs |
+| `GraphicsBlock` | graphical sink block; a `SinkBlock` that creates or updates a display |
+| `FunctionBlock` | instantaneous function of inputs with no state |
+| `ContinuousBlock` | continuous-time dynamic block with continuous state |
+| `SampledBlock` | sampled-data dynamic block with discrete state and an owning clock |
+| `SubsystemBlock` | wraps a subsystem block diagram behind one block interface |
+| `TransferBlock` | deprecated alias for `ContinuousBlock` |
+| `ClockedBlock` | deprecated alias for `SampledBlock` |
 
 # Methods
 
 | Method name | Called when | Purpose |
 | ----------- | ----------- | ------- |
-| `new` | at construction | adds a reference to the owning block diagram |
-| `__init__` | at construction | processes common arguments |
-| add_outport | connecting | connect wire to block output port |
-| add_inport | connecting | connect wire to block input port |
-||||
-| start | simulation startup | initialise the block ready for simulation, report events |
-| check | simulation startup | sanity check block parameters like number of inputs, outputs, states etc. |
-| done| end of simulation | clean up, write files, matplotlib block etc. |
-| step | every integrator time step | save output/state information |
-| output | every integrator iteration | return output of the block based on time, inputs, state |
-|setinput | every integrator iteration | set block port input value |
-|setinputs | every integrator iteration | set all block port input values |
-||||
-| `__getitem__` | diagram construction | create a plug by wire index or slice |
-| `__getattr__` | diagram construction | create a plug from block port name |
-| `__setitem__` | diagram construction | create a wire |
-| `__setattr__` | diagram construction | create a wire |
-| __rshift__ | diagram construction | operator creates wire between operand blocks/plugs  |
-| _fixname | constructor | turn LaTeX port names to valid Python identifier name |
-| inport_names | constructor | set block input port names |
-| outport_names | constructor | set block output port names |
-| state_names | constructor | set block state names, they are used in output object and plots |
-||||
-| sourcename | | Get the name of output port driving this input port |
-| `info` | | `print` information about the block |
-| isclocked | | true if the block is clocked |
+| `__init__` | construction | set core block metadata such as ports, names, state counts, clock, and owning block diagram |
+| `__init_subclass__` | class definition time | infer block class and validate subclass API consistency |
+| `add_param` | block setup | register a tunable block parameter |
+| `set_param` | parameter update | update a registered parameter |
+| `inport_names` | construction/setup | set symbolic names for input ports |
+| `outport_names` | construction/setup | set symbolic names for output ports |
+| `state_names` | construction/setup | set symbolic names for state variables |
+| `start` | simulation start | block-specific startup hook |
+| `check` | simulation start | validate port counts, names, and block initialization |
+| `reset` | simulation start / reset | clear cached outputs and runtime output slots |
+| `done` | simulation end | block-specific cleanup hook |
+| `output` | runtime evaluation | compute outputs for source, function, and continuous blocks |
+| `step` | runtime update | consume inputs for sink and graphics blocks |
+| `deriv` | continuous-state update | compute state derivatives for `ContinuousBlock` subclasses |
+| `setstate` | state-vector assignment | bind a slice of the global state vector to the block |
+| `getstate0` | simulation initialization | return the initial state vector |
+| `next` | sampled-state update | compute next discrete state for sampled blocks that implement it |
+| `inport_value` | runtime/debug | read one input port value |
+| `inport_values` | runtime/debug | read all input port values |
+| `outport_value` | runtime/debug | read one cached output port value |
+| `inport_name` | introspection | return one input port name |
+| `outport_name` | introspection | return one output port name |
+| `source_name` | introspection | return the source driving an input port |
+| `outport_slot` | compile/runtime wiring | access the mutable value slot for an output port |
+| `bind_input_slot` | compile/runtime wiring | bind an input port to an upstream output slot |
+| `_publish_output_values` | runtime evaluation | cache outputs and publish them to bound output slots |
+| `add_input_wire` | diagram compilation | record a wire entering the block |
+| `add_output_wire` | diagram compilation | record a wire leaving the block |
+| `compile` | diagram compilation | finalize block-local wiring state |
+| `__getitem__` | diagram construction | create a `Plug` by output index or slice |
+| `__setitem__` | diagram construction | connect a source to an input port |
+| `__getattr__` | diagram construction | resolve named ports as plugs |
+| `__setattr__` | diagram construction | connect wires using named ports |
+division |
+| `info` | introspection | print human-readable block information |
+
+## Operator-based wiring
+
+| Method name | Called when | Purpose |
+| ----------- | ----------- | ------- |
+| `_autoconstant` | diagram construction | create an implicit `CONSTANT` block for a literal operand |
+| `_autogain` | diagram construction | create an implicit `GAIN` block for scalar or matrix scaling |
+| `_autopow` | diagram construction | create an implicit `POW` block for exponentiation |
+| `__rshift__` | diagram construction | connect blocks or plugs using `>>` |
+| `__add__` | diagram construction | create an implicit `SUM("++")` block for block or constant addition |
+| `__radd__` | diagram construction | create an implicit `SUM("++")` block for reflected addition |
+| `__sub__` | diagram construction | create an implicit `SUM("+-")` block for subtraction |
+| `__rsub__` | diagram construction | create an implicit `SUM("+-")` block for reflected subtraction |
+| `__neg__` | diagram construction | create an implicit `GAIN(-1)` block for unary negation |
+| `__pow__` | diagram construction | create an implicit `POW` block for exponentiation |
+| `__mul__` | diagram construction | create an implicit `PROD` or `GAIN` block for multiplication |
+| `__rmul__` | diagram construction | create an implicit `GAIN` block for reflected scalar or matrix multiplication |
+| `__truediv__` | diagram construction | create an implicit `PROD("*/")` block for division |
+| `__rtruediv__` | diagram construction | create an implicit `PROD("*/")` block for reflected 
 
 ## GraphicsBlock only
 
 | Method name | Called when | Purpose |
 | ----------- | ----------- | ------- |
-| savefig | end of simulation | `GraphicsBlock` only |
+| `start` | simulation start | initialize figure/animation support |
+| `step` | runtime update | refresh the figure and optionally capture movie frames |
+| `done` | simulation end | finish rendering and optionally close out movie writing |
+| `savefig` | after or at end of simulation | save the figure to an image file |
+| `create_figure` | graphics setup | create the matplotlib figure used by the block |
 
-## TransferBlock and ClockedBlock only
+## ContinuousBlock and SampledBlock only
 
 | Method name | Called when | Purpose |
 | ----------- | ----------- | ------- |
-| reset | start of simulation | copy initial state to current state|
-| getstate0 |start of simulation | return initial state vector|
-| setstate | every integrator time step | set state vector|
-
+| `reset` | simulation start / reset | clear runtime output cache for stateful blocks |
+| `getstate0` | simulation initialization | return the initial state vector |
+| `setstate` | state-vector assignment | attach the current state slice to the block |
+| `check` | simulation start | validate state dimensions and initialization |
+| `deriv` | continuous integration | compute state derivatives for `ContinuousBlock` |
+| `next` | sampled update | compute next discrete state for sampled subclasses that define it |
 
 # Attributes
 
 | Attribute name | Purpose |
 | -------------- | ------- |
-| nin | number of input ports |
-|nout | number of output ports|
-|nstates| number of continuous-time states|
-|ndstates |number of discrete-time states |
-| id| unique sequential integer identifier, starts at 0 |
-| _clocked| bool, true if block is clocked|
-| _input_names | list of names of input ports, includes LaTeX markup |
-| _output_names | list of names of output ports, includes LaTeX markup |
-| _state_names | list of names of states, includes LaTeX markup |
-| inports| list(nin) of wires connected to input ports |
-| outports| list(nout) of wires connected to output ports |
-| _x | current state vector |
-| _x0 | initial state vector, set at construction time |
-| | |
-| | |
-| | |
-| | |
-| | |
+| `nin` | number of input ports |
+| `nout` | number of output ports |
+| `nstates` | number of continuous-time states |
+| `ndstates` | number of discrete-time states |
+| `blockclass` | block family such as `source`, `sink`, `function`, `continuous`, or `sampled` |
+| `type` | block type name such as `gain`, `sum`, or `integrator` |
+| `name` | block instance name normalized for Python use |
+| `name_tex` | original display name before identifier normalization |
+| `fullname` | fully qualified block name including parent subsystem context |
+| `id` | unique integer identifier assigned by the block diagram |
+| `bd` | owning block diagram |
+| `pos` | optional graphical position hint |
+| `shape` | optional graphical shape hint |
+| `hasstate` | true if the block has continuous or discrete state |
+| `isclocked` | true if the block is governed by a clock |
+| `isgraphics` | true if the block is a graphics block |
+| `sources` | upstream blocks driving this block |
+| `inports` | input plugs exposed by the block |
+| `_inport_names` | internal list of input port labels |
+| `_outport_names` | internal list of output port labels |
+| `_state_names` | internal list of state labels |
+| `_input_wires` | wires connected to each input |
+| `_output_wires` | wires connected to each output |
+| `_inport_slots` | bound runtime value slots for each input |
+| `_outport_slots` | runtime value slots owned by the block outputs |
+| `_output_values` | cached output values |
+| `_x0` | initial state vector for continuous or sampled blocks |
+| `_x_view` | current view onto the active state vector |
+| `_clock` | owning `Clock` for sampled blocks |
+| `_clocked` | internal flag for sampled blocks |
+| `_graphics` | internal flag for graphics blocks |
+| `_parameters` | registered tunable parameters |
 

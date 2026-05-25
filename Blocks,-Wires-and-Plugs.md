@@ -5,7 +5,7 @@
 
 The key elements in `bdsim` are blocks, plugs and wires.  They are metaphors for physical plug-board wiring as shown below.
 
-![plugs and wires](https://github.com/petercorke/bdsim/raw/master/figs/plugs_and_wires.svg)
+![plugs and wires](https://raw.github.com/petercorke/bdsim/master/figs/plugs_and_wires.svg)
 
 The top wire has a single 'conductor'. The bottom wire is a bundle with two 'conductors', it actually gets turned into two single 
 conductor wires.
@@ -24,7 +24,7 @@ represents a dynamic model of a vehicle with bicycle kinematics.
 
 This particular block has two input ports and two output ports.  Blocks have many attributes but key ones are:
 
-- `blockclass` either `'sink'`, `'source'`, `'function'`, `'transfer'`, or `'subsystem'`
+- `blockclass` either `'sink'`, `'source'`, `'function'`, `'continuous'`, `'sampled'` or `'subsystem'`
 - `type` the block type, eg. `'bicycle'` or `'constant'`
 - `nin` number of input ports, would be 0 for a source
 - `nout` number of output ports, would be 0 for a sink
@@ -54,6 +54,4 @@ A wire has attributes:
 
 ![plugs and wires](https://github.com/petercorke/bdsim/raw/master/figs/data_structures.svg)
 
-The top half shows the relevant data structures after a wire is established between two blocks.  The wire object has references to a pair of plugs, and they each reference a block and contain the port number.
-
-The bottom half shows the relevant data structures after compilation.  Output values are propagated from one block to another following the red reference links, via `Wire` and `Plug` objects. `inports` is a list (of `len(nin)`) of back references (black dashed line) from the receiving block to the wire that feeds it, and from there back to the source block.  `outports` is a list (of length `len(not)`) of lists, one per output port, of references to all outgoing wires.
+The top half shows the relevant data structures after a wire connects two blocks.  The wire object has references to a pair of plugs, and they each reference a block and contain the port number.

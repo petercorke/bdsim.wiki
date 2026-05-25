@@ -1,8 +1,8 @@
 # Connecting blocks
 
-We will consider a more complex example here
+We will consider a more complex example (from [Robotics Toolbox for Python](https://github.com/petercorke/robotics-toolbox-python))
 
-![RVC Figure 4.4](https://github.com/petercorke/bdsim/blob/master/figs/rvc4_4.png)
+![RVC Figure 4.4](https://raw.github.com/petercorke/bdsim/main/docs/figs/rvc4_4.png)
 
 which has been hand annotated with the block names to make the codification process a bit easier.
 
@@ -29,7 +29,7 @@ mux = bd.MUX(2)
 ```
 Things to note:
 
-- the `FUNCTION` blocks are passed lambda functions.  The value at the input port is assigned to the parameter `d` and the function result appears at the output port.  In this case, the number of input and output ports are each one (default).  A function can receive multiple input arguments, from multiple input ports, and can return results to multiple output ports using a list.
+- the `FUNCTION` blocks are passed `lambda` functions.  The value at the input port is assigned to the parameter `d` and the function result appears at the output port.  In this case, the number of input and output ports are each one (default).  A function can receive multiple input arguments, from multiple input ports, and can return results to multiple output ports using a list.
 - the second instance of `SUM` has the option `angles=True` to indicate that the signals are angles and to wrap the result into the range [-&pi; &pi;).
 - the VEHICLE block is passed a function which initialises the graphic display, in this case by marking the start and goal positions.  The first argument `scale=[0, 10]` indicates that minimum and maximum coordinate, and since it is only a 2-vector it is applied to both the x- and y-axes.  A 4-vector allows independent control over the scale for both axes. 
 
@@ -58,15 +58,15 @@ bd.connect(mux, error[1])
 ```
 which is 17 lines of code.
 
-The first argument is implicitly an output port, and the second argument is implicitly
-an input port.
+The first argument is implicitly an output port, and the second and following arguments are implicitly
+input port.
 
 The arguments can be either [blocks or plugs](Blocks,-Wires-and-Plugs). In the first line, the first argument `goal` is to a block but the method builds a [`Plug`](Blocks,-Wires-and-Plugs#plugs) for `goal[0]`.  If no index given the first port is assumed.  The second argument `error[0]` is a plug..
 
 This format is easy to auto-generate, perhaps from some kind of graphical layout tool.
 
 ### Using multi-connect
-The `connect` method can accept multiple destinations, ie. `connect(src, dest1, dest2, dest3)` which creates 3 wires: src-dest1, src-dest2, src-dest3.
+The `connect` method can accept multiple destinations, ie. `connect(src, dest1, dest2, dest3)` which creates 3 wires: src→dest1, src→dest2, src→dest3.
 
 ```
 bd.connect(goal, error[0])
@@ -84,7 +84,7 @@ bd.connect(bike[1], vplot[1])
 bd.connect(bike[2], vplot[2])
 bd.connect(mux, error[1])
 ```
-which is 14 lines of code.
+which has reduced the number of lines of code to express the connections to 14.
 
 ### Using slices
 In the case where multiple wires, on different ports, connect two blocks we can use a more succint notation.  Instead of a single port index we can use Python slice notation, with a start value, stop value and optional step.  A slice can count upwards, eg. `[0:5:2]` which is (0, 2, 4)` or downwards eg. `[5:2:-1]` which is `(5,4,3)`.
@@ -102,12 +102,12 @@ bd.connect(bike[0:2], mux[0:2])      # changed
 bd.connect(bike[0:3], vplot[0:3])    # changed
 bd.connect(mux, error[1])
 ```
-which is 11 lines of code.
+which is now 11 lines of code.
 
 We have used slices to connect multiple output ports of `bike` to subsequent blocks.
 All blocks and plugs passed to the `connect` method must have the same number of wires.
 
-If the source is a slice, then all the destingations must be a slice.  A block name
+If the source is a slice, then all the destinations must be a slice.  A block name
 by itself is equivalent to `block[0]` which is a single wire.
 
 
@@ -127,26 +127,39 @@ bd.connect(mux, error[1])
 ```
 which is 11 lines of code.
 
-Some blocks have attributes which return `Plug`s just as indices do.  For the `BICYCLE` block `.v` is equivalent to `[0]`, and `.gamma` is equivalent to `[1]`.
+Some blocks have attributes which return a `Plug` just as indices do.  For the `BICYCLE` block `.v` is equivalent to `[0]`, and `.gamma` is equivalent to `[1]`.
 
 These name aliases can be established when you [create your own block]() or as extra
 arguments to any block.  For example, we could rewrite these block definitions as:
 
 ```
-goal = bd.CONSTANT([5, 5], onames=('g',)
+goal = bd.CONSTANT([5, 5], onames=('u',)
 d2goal = bd.FUNCTION(lambda d: math.sqrt(d[0]**2 + d[1]**2), \
-    onames=('d',), inames=('x',))
+    onames=('b',), inames=('a',))
 ```
 where we pass in tuples of names for the input or output ports.
-Now we can refer to `goal.g` or `d2goal.x`.
+Now we can refer to `goal.g` or `d2goal.x`.  Since unicode characters are allowed in Python identifiers we could
+use Greek letters for these port names, for example 
+
+```
+goal = bd.CONSTANT([5, 5], onames=('α',)
+d2goal = bd.FUNCTION(lambda d: math.sqrt(d[0]**2 + d[1]**2), \
+    onames=('ɣ',), inames=('β',))
+```
+
+and then write
+
+```
+d2goal.β = goal.α
+```
 
 Names can also use `matplotlib`'s `mathtext` notation which is a simple subset of 
 LaTeX. For example:
 
 ```
-goal = bd.CONSTANT([5, 5], onames=(r'$x_g$',)
+goal = bd.CONSTANT([5, 5], onames=(r'$x_\alpha$',)
 ```
-will create an output port names `xg` where the LaTeX markup characters have been stripped, but the mathtext string would be propogated to other blocks and would be displayed on say the axis or legend of a plot.  Note that you need to use a raw string with the r-prefix.
+will create an output port named `xalpha` where the LaTeX markup characters have been stripped, but the mathtext string would be propogated to other blocks and would be displayed on say the axis or legend of a plot as $x_\alpha$.  Note that you need to use a raw string with the r-prefix if the string contains backquotes.
 
 
 ### Using assignment
@@ -190,7 +203,15 @@ vplot[0:3] = bike[0:3]
 error[1] = mux
 ```
 which is 13 lines of code.  Instead of connecting `heading_error` to `Kh`, and then
-to `bike.gamma` we have done it implicitly using the `>>` operator.  
+to `bike.gamma` we have done it implicitly using the `>>` operator.
+The value of the right-hand side is `Kh`.
+In terms of our previous ways of expressing diagrams this would be
+
+```
+bd.connect(heading_error, Kh)
+bd.connect(Kh, bike.gamma)
+```
+
 
 We could also have chosen to instantiate the `Kh` block inline by:
 
@@ -204,13 +225,6 @@ All blocks can accept additional positional arguments which are blocks or plugs 
 sum = bd.SUM('+-', inputs=(goal, mux))
 ```
 which says that the inputs to the summing junction are `goal` (+) and `mux` (-).
-
-In early versions of `bdsim` this could be written more compactly as 
-```
-sum = bd.SUM('+-', goal, mux)
-```
-but this required custom code in every block, whereas the `inputs` option allows all that logic to pushed off to the `Block` constructor.
-A compromise might be for simple arithmetic blocks like `SUM`, `PROD` and `GAIN` to support this syntax but that would introduce inconsistency which is probably not worth it.  Support for this old syntax is being progressively removed. 
 
 Applying _explicit inputs_, _implicit wiring_, _assignments_ and _named ports_ we can now write our example, block declaration _and_ wiring, as
 
@@ -228,7 +242,7 @@ However we have omitted the scopes, since this compact form doesn't conveniently
 bd.SCOPE(name='heading', bike.theta)
 bd.VEHICLE(scale=[0, 10], bike[0:3], size=0.7, shape='box', init=background_graphics)
 ```
-but the velocity signal we want is an intermediate value within the third line of the first code block in this section.  We can use Python's new ["walrus operator"](https://docs.python.org/3/whatsnew/3.8.html) written as `:=` which is something like C's assignment expression. (From 3.8 and [controversial](https://hub.packtpub.com/why-guido-van-rossum-quit/).
+but the velocity signal we want is an intermediate value within the third line of the first code block in this section.  We can use Python's ["walrus operator"](https://docs.python.org/3/whatsnew/3.8.html) written as `:=` which is something like C's assignment expression.
 
 To add the scopes to the above compact code we could write
 ```
@@ -248,4 +262,6 @@ You can mix and match approaches to suit your own preferences and style.
 
 # Errors during wiring
 
-No errors are checked for during the wiring phase. This happens in the compilation stage.
+The only errors checked for during the wiring phase are if the variables passed to `connect` are not
+block instances, or if a port attribute, eg. block.a, is referenced that does not exisit.
+Extensive error checking occurs at [compilation](Compiling-blocks) stage.
