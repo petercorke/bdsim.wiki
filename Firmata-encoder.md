@@ -6,11 +6,11 @@
 Go to Arduino library manager and install these two libraries
 
 
-![install encoder](/figs/encoder-stoffgen.png)
+![install encoder](https://github.com/petercorke/bdsim/wiki/figs/encoder-stoffgen.png)
 
 and
 
-![install ConfigurableFirmata](/figs/ConfigurableFirmata.png)
+![install ConfigurableFirmata](https://github.com/petercorke/bdsim/wiki/figs/ConfigurableFirmata.png)
 
 It is important to choose 2.x for `ConfigurableFirmata`, since 3.x does not support the encoder device.
 
@@ -32,7 +32,7 @@ Open ConfigurableFirmata using the menu sequence File/Examples/ConfigurableFirma
 
 Uncomment the encoder relevant lines (198-200)
 
-![encoder lines](/figs/ConfigurableFirmata-encoder.png)
+![encoder lines](https://github.com/petercorke/bdsim/wiki/figs/ConfigurableFirmata-encoder.png)
 
 ## Build Firmata
 
