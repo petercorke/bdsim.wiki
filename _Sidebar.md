@@ -4,7 +4,7 @@
 - [API reference (Sphinx)](https://petercorke.github.io/bdsim/)
 - [Block catalog](Block-catalog)
 - [Control Systems Magazine article](Control-systems-magazine-article)
-- [Adding blocks](Adding-blocks)
+- [Adding blocks to your model](Adding-blocks-to-your-model)
 - [Block path](Block-path)
 - [Connecting blocks](Connecting-blocks)
 - [Subsystems](Subsystems)
