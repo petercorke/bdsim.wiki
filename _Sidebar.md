@@ -2,6 +2,7 @@
 
 - [Home](Home)
 - [API reference (Sphinx)](https://petercorke.github.io/bdsim/)
+- [Block catalog](Block-catalog)
 - [Control Systems Magazine article](Control-systems-magazine-article)
 - [Adding blocks](Adding-blocks)
 - [Block path](Block-path)
