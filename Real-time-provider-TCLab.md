@@ -24,7 +24,7 @@ rt = BDRealTime(
 
 ## TCLab protocol summary
 
-- Commands: `VER`, `T1`, `T2`, `Q1,<pct>`, `Q2,<pct>`
+- Commands: `VER`, `T1`, `T2`, `Q1 <pct>`, `Q2 <pct>` (space-separated, `\n`-terminated — not comma-separated)
 - Inputs: `T1`, `T2`
 - Outputs: `Q1`, `Q2` in percent
 - Typical baud: 115200

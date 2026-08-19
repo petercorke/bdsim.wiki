@@ -59,38 +59,43 @@ sim.report(main)
 The report shows the resulting system.  The subsystem has been _inlined_ and we now have a _flat wirelist_
 
 ```
-┌───────────────────┬────────┬────────────────────┬─────────────┐
-│      block        │ inport │       source       │ source type │
-├───────────────────┼────────┼────────────────────┼─────────────┤
-│constant.0         │        │                    │             │
-├───────────────────┼────────┼────────────────────┼─────────────┤
-│scope.0            │ 0      │ squarer/outport.0  │ float       │
-├───────────────────┼────────┼────────────────────┼─────────────┤
-│squarer/function.0 │ 0      │ squarer/inport.0   │ float       │
-├───────────────────┼────────┼────────────────────┼─────────────┤
-│squarer/inport.0   │ 0      │ waveform.0         │ float       │
-│                   │ 1      │ constant.0         │ int         │
-├───────────────────┼────────┼────────────────────┼─────────────┤
-│squarer/outport.0  │ 0      │ squarer/sum.0      │ float       │
-├───────────────────┼────────┼────────────────────┼─────────────┤
-│squarer/sum.0      │ 0      │ squarer/function.0 │ float       │
-│                   │ 1      │ squarer/inport.0   │ int         │
-├───────────────────┼────────┼────────────────────┼─────────────┤
-│waveform.0@        │        │                    │             │
-└───────────────────┴────────┴────────────────────┴─────────────┘
+┌────────────────────┬────┬────┬──────────┬────────┬─────────────────────┬─────────────┐
+│       block        │ nc │ nd │   type   │ inport │       source        │ source type │
+├────────────────────┼────┼────┼──────────┼────────┼─────────────────────┼─────────────┤
+│ constant.0         │ 0  │ 0  │ constant │        │                     │             │
+├────────────────────┼────┼────┼──────────┼────────┼─────────────────────┼─────────────┤
+│ scope.0            │ 0  │ 0  │ scope    │ 0      │ squarer/outport.0   │ float       │
+├────────────────────┼────┼────┼──────────┼────────┼─────────────────────┼─────────────┤
+│ squarer/function.0 │ 0  │ 0  │ function │ 0      │ squarer/inport.0[0] │ float       │
+├────────────────────┼────┼────┼──────────┼────────┼─────────────────────┼─────────────┤
+│ squarer/inport.0   │ 0  │ 0  │ inport   │ 0      │ waveform.0          │ float       │
+│                    │    │    │          │ 1      │ constant.0          │ int         │
+├────────────────────┼────┼────┼──────────┼────────┼─────────────────────┼─────────────┤
+│ squarer/outport.0  │ 0  │ 0  │ outport  │ 0      │ squarer/sum.0       │ float       │
+├────────────────────┼────┼────┼──────────┼────────┼─────────────────────┼─────────────┤
+│ squarer/sum.0      │ 0  │ 0  │ sum      │ 0      │ squarer/function.0  │ float       │
+│                    │    │    │          │ 1      │ squarer/inport.0[1] │ int         │
+├────────────────────┼────┼────┼──────────┼────────┼─────────────────────┼─────────────┤
+│ waveform.0@        │ 0  │ 0  │ waveform │        │                     │             │
+└────────────────────┴────┴────┴──────────┴────────┴─────────────────────┴─────────────┘
 
 Note: @ = event source
 ```
+
+(`nc`/`nd` are the block's continuous/discrete state counts; a source port that feeds more than one
+input port, like `squarer/inport.0` above, gets a `[port]` suffix showing which of its output ports
+each row came from.)
 
 Note that the input and output port blocks are still present in the block diagram.  They are essentially _no op_ blocks that pass the signals through.  They can be useful for diagnostics because we can add the outputs of these blocks to the watch list.  We could just as easily _watch_ any signal inside the subsystem, for example we could watch `squarer/function.0`.
 
 The blocks within the subsystem have names like Unix paths, they are prefixed by the subsystem's name.  A block in `subsystem1` which was enclosed by `subsystem2` would have a name like `subsystem2/subsystem1/block`.
 
 We could instantiate the subsystem multiple times, but for each instantiation the subsystem must have a unique name, since `bdsim` requires that all blocks have unique names.  Here we forced the subsystem's name to
-be `squarer` but if had left that out, the first instantiation would have been named `subsystem.0`, the next one `subsystem.1` and so on.  If a block within the subsystem had a user-assigned name then the different subsystem prefixes would ensure that each instance of that block would have a unique name.
+be `squarer` but if had left that out, the first instantiation would have been named `subsystem.0`, the next one `subsystem.1` and so on.  If a block within the subsystem had a user-assigned name then the different subsystem prefixes would ensure that each instance of that block would have a unique name.  `examples/subsys.py` does exactly this — it instantiates the same subsystem twice, unnamed, each driving its own scope.
 
 Finally, we can run the system in the usual manner
 
 ```
-sim.run(main, T=5)  # simulate for 5s
+out = sim.run(main, T=5)  # simulate for 5s
 ```
+See [Simulation results](Simulation-results) for what's in `out`.

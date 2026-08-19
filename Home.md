@@ -1,5 +1,9 @@
 # Summary
 
+> [!NOTE]
+> **Actively maintained — August 2026.** Every page has been checked against the current bdsim
+> release, code samples verified to actually run, and cross-links repaired.
+
 This Python package enables modelling and simulation of continuous-time, discrete-time or hybrid dynamic systems.  Systems are conceptualized in block diagram form, but represented in terms of Python class and method calls.  Unlike Simulink or LabView we write Python code rather than drawing boxes and wires.  Wires can communicate any Python type such as scalars, lists, dicts, NumPy arrays, objects, and functions.
 
 # Getting started
@@ -11,31 +15,31 @@ We first sketch the dynamic system we want to simulate as a block diagram, for e
 which we can express concisely with `bdsim` as (see [`bdsim/examples/eg1.py`](https://github.com/petercorke/bdsim/blob/master/examples/eg1.py)
 
 ```python
-     1	#!/usr/bin/env python3
-     2	
-     3	import bdsim
-     4	
-     5	sim = sim.BDSim()  # setup run-time environment
-     6	bd = sim.blockdiagram() # create a new block diagram
-     7	
-     8	# define the blocks
-     9	demand = bd.STEP(T=1, pos=(0,0), name='demand')
-    10	sum = bd.SUM('+-', pos=(1,0))
-    11	gain = bd.GAIN(10, pos=(1.5,0))
-    12	plant = bd.LTI_SISO(0.5, [2, 1], name='plant', pos=(3,0))
-    13	scope = bd.SCOPE(styles=['k', 'r--'], pos=(4,0))
-    14	
-    15	# connect the blocks
-    16	bd.connect(demand, sum[0], scope[1])
-    17	bd.connect(plant, sum[1])
-    18	bd.connect(sum, gain)
-    19	bd.connect(gain, plant)
-    20	bd.connect(plant, scope[0])
-    21	
-    22	bd.compile()   # check the diagram
-    23	bd.report()    # list all blocks and wires
-    24	
-    25	out = sim.run(bd, 5)   # simulate for 5s
+#!/usr/bin/env python3
+
+import bdsim
+
+sim = bdsim.BDSim()  # setup run-time environment
+bd = sim.blockdiagram() # create a new block diagram
+
+# define the blocks
+demand = bd.STEP(T=1, pos=(0,0), name='demand')
+sum = bd.SUM('+-', pos=(1,0))
+gain = bd.GAIN(10, pos=(1.5,0))
+plant = bd.LTI_SISO(0.5, [2, 1], name='plant', pos=(3,0))
+scope = bd.SCOPE(styles=['k', 'r--'], pos=(4,0))
+
+# connect the blocks
+bd.connect(demand, sum[0], scope[1])
+bd.connect(plant, sum[1])
+bd.connect(sum, gain)
+bd.connect(gain, plant)
+bd.connect(plant, scope[0])
+
+bd.compile()     # check the diagram
+sim.report(bd)   # list all blocks and wires
+
+out = sim.run(bd, 5)   # simulate for 5s
 ```
 which is just 16 executable lines of code.
 
@@ -53,11 +57,14 @@ t      = ndarray:float64 (220,)
 x      = ndarray:float64 (220, 1)
 xnames = ['plant:x_0'] (list)          
 ```
-which contains an array of time values, an array of state values, and a list of the names of the state variables.
+which contains an array of time values, an array of state values, and a list of the names of the state variables. See [Simulation results](Simulation-results) for the full picture, including watched signals and discrete/clocked state.
 
 More details on this Wiki about:
 
 - [Adding blocks](Adding-blocks)
 - [Connecting blocks](Connecting-blocks)
 - [Running the simulation](Running)
+
+This wiki covers tutorials, worked examples, and "under the hood" mechanics. For the full class and
+method API reference, see the [Sphinx documentation](https://petercorke.github.io/bdsim/).
 

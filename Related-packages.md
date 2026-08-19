@@ -1,4 +1,4 @@
-# Related work
+# Related packages
 
 These packages share some of the design aims of `bdsim`:
 
@@ -9,9 +9,3 @@ These packages share some of the design aims of `bdsim`:
 * [SimuPy](https://simupy.readthedocs.io)
 * [PyLinX](https://github.com/PyLinX-Project/PyLinX)
 * [SimPy](https://realpython.com/simpy-simulating-with-python)
-
-# Future work
-
-The TODO list of doom
-
-* [bdsim project board](https://github.com/users/petercorke/projects/6/views/1?layout=board)

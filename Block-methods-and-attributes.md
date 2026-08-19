@@ -51,7 +51,6 @@ The `Block` object and its subclasses are key to `bdsim`.
 | `__setitem__` | diagram construction | connect a source to an input port |
 | `__getattr__` | diagram construction | resolve named ports as plugs |
 | `__setattr__` | diagram construction | connect wires using named ports |
-division |
 | `info` | introspection | print human-readable block information |
 
 ## Operator-based wiring
@@ -71,7 +70,7 @@ division |
 | `__mul__` | diagram construction | create an implicit `PROD` or `GAIN` block for multiplication |
 | `__rmul__` | diagram construction | create an implicit `GAIN` block for reflected scalar or matrix multiplication |
 | `__truediv__` | diagram construction | create an implicit `PROD("*/")` block for division |
-| `__rtruediv__` | diagram construction | create an implicit `PROD("*/")` block for reflected 
+| `__rtruediv__` | diagram construction | create an implicit `PROD("*/")` block for reflected division |
 
 ## GraphicsBlock only
 

@@ -58,6 +58,7 @@ Blocks belong to several main subclasses:
 
 | Name | Description |
 |------|-------------|
+| ANIMATION | Create an animation from user-defined setup/update functions |
 | SCOPE | Plot signals as function of time |
 | SCOPEXY | Plot one signal against another |
 | SCOPEXY1 | Plot one signal against another with optional clipping |
@@ -94,21 +95,25 @@ Blocks belong to several main subclasses:
 
 ## Continuous-time dynamics
 
-[Continuous blocks](https://petercorke.github.io/bdsim/bdsim.blocks.html#module-bdsim.blocks.continuous)  (subclass of `ContinuousBlock` &rarr; `TransferBlock` &rarr; `Block`) have inputs and outputs and state and represent differential equations.
+[Continuous blocks](https://petercorke.github.io/bdsim/bdsim.blocks.html#module-bdsim.blocks.continuous)  (subclass of `ContinuousBlock` &rarr; `Block`) have inputs and outputs and state and represent differential equations. `TransferBlock`, seen in older code, is a deprecated alias for `ContinuousBlock` — it's a subclass *of* `ContinuousBlock`, not the other way round.
 
 | Name | Description |
 |------|-------------|
 | INTEGRATOR | integration of input signals |
 | LTI_SISO | dynamic system described in transfer-function form |
 | LTI_SS | dynamic system described in state-space form |
-| DERIV | derivative with first-order smoothing |
 | DERIV2 | derivative with second-order smoothing |
+
+Two more blocks are commonly used alongside these but aren't literally `ContinuousBlock` subclasses — they're `SubsystemBlock`s composed internally from simpler blocks:
+
+| Name | Description |
+|------|-------------|
+| DERIV | derivative with first-order smoothing |
 | PID  | PID control subsystem | 
-| POSEINTEGRATOR | integrate spatial velocity to pose |
 
 ## Sampled-data (discrete-time) dynamics
 
-[Sampled blocks](https://petercorke.github.io/bdsim/bdsim.blocks.html#module-bdsim.blocks.sampled)  (subclass of `SampledBlock` &rarr; `ClockedBlock` &rarr; `TransferBlock` &rarr; `Block`) have inputs and outputs and state and represent sampled-data dynamics.
+[Sampled blocks](https://petercorke.github.io/bdsim/bdsim.blocks.html#module-bdsim.blocks.sampled)  (subclass of `SampledBlock` &rarr; `Block`) have inputs and outputs and state and represent sampled-data dynamics. `ClockedBlock`, seen in older code, is a deprecated alias for `SampledBlock`.
 
 | Name | Description |
 |------|-------------|
@@ -116,9 +121,15 @@ Blocks belong to several main subclasses:
 | INTEGRATOR_S | integration of input signals |
 | LTI_SISO_S | dynamic system described in transfer-function form |
 | LTI_SS_S | dynamic system described in state-space form |
-| PID_S  | PID control subsystem | 
-| POSEINTEGRATOR_S | integrate spatial velocity to pose |
 | ZOH | zero-order hold |
+
+`DINTEGRATOR` is a deprecated alias for `INTEGRATOR_S`, not a separate block.
+
+As with `DERIV`/`PID` above, `PID_S` is a `SubsystemBlock` rather than a literal `SampledBlock` subclass:
+
+| Name | Description |
+|------|-------------|
+| PID_S  | PID control subsystem | 
 
 ## Connections
 
@@ -146,20 +157,13 @@ Unlike Simulink, there is only one input or output block per subsystem, but they
 
 ## Hardware I/O
 
-[Hardware I/O blocks](https://petercorke.github.io/bdsim/bdsim.blocks.html#module-bdsim.blocks.io) are source/sink blocks that bind to a runtime I/O provider.
-
-| Name | Description |
-|------|-------------|
-| ANALOGIN | read a floating-point analog value from an input channel |
-| ANALOGOUT | write a floating-point analog value to an output channel |
-| DIGITALIN | read a boolean digital value from an input channel |
-| DIGITALOUT | write a boolean digital value to an output channel |
-| PWMOUT | write a duty-cycle output to a PWM-capable channel |
-| TELEMETRY | stream selected signals over UDP for external visualization |
+Hardware I/O blocks (`ANALOGIN`, `ANALOGOUT`, `DIGITALIN`, `DIGITALOUT`, `PWMOUT`, `TELEMETRY`) are source/sink
+blocks that bind to a runtime I/O provider. They currently live on the unmerged `feat/realtime` branch, not
+`main` — see [Real-time overview](Real-time-overview).
 
 ## Spatial
 
-[Spatial blocks](https://petercorke.github.io/bdsim/bdsim.blocks.html#module-bdsim.blocks.spatial) (subclass of `FunctionBlock` &rarr; `Block`) operate on `SO2`/`SO3`/`SE2`/`SE3` types when `spatialmath` is installed.
+[Spatial blocks](https://petercorke.github.io/bdsim/bdsim.blocks.html#module-bdsim.blocks.spatial) mostly operate on `SO2`/`SO3`/`SE2`/`SE3` types when `spatialmath` is installed (subclass of `FunctionBlock` &rarr; `Block`), except for the two pose integrators which are stateful (`ContinuousBlock`/`SampledBlock` subclasses).
 
 | Name | Description |
 |------|-------------|
@@ -167,6 +171,8 @@ Unlike Simulink, there is only one input or output block per subsystem, but they
 | POSE_POSTMUL | post-multiply input pose by a constant pose |
 | POSE_PREMUL | pre-multiply input pose by a constant pose |
 | TRANSFORM_VECTOR | transform Euclidean vector by pose input |
+| POSEINTEGRATOR | integrate spatial velocity to pose (continuous-time) |
+| DPOSEINTEGRATOR | integrate spatial velocity to pose (sampled-data) |
 
 ## Vision
 
@@ -174,26 +180,34 @@ Unlike Simulink, there is only one input or output block per subsystem, but they
 
 # External block sets
 
-## Robotics
+When `toolboxes=True` (the default), `bdsim` also loads block sets contributed by
+`robotics-toolbox-python` (RTB) and `machinevision-toolbox-python` (MVTB). These packages own and
+document their own blocks in full; the tables below are a quick-reference index of what's currently
+registered (`sim.blocks()`, see [Block path](Block-path)), not a substitute for their own docs.
 
-# Robot models
+## Robotics (from RTB)
 
-[Robot blocks](https://petercorke.github.io/bdsim/bdsim.blocks.html#robot-blocks).
+| Module | Blocks |
+|--------|--------|
+| `roboticstoolbox.blocks.arm` | FKINE, IKINE, JACOBIAN, ARMPLOT, JTRAJ, CTRAJ, CIRCLEPATH, TRAPEZOIDAL, TRAJ, IDYN, GRAVLOAD_X, INERTIA, INERTIA_X, FDYN, FDYN_X |
+| `roboticstoolbox.blocks.mobile` | BICYCLE, UNICYCLE, DIFFSTEER, VEHICLEPLOT |
+| `roboticstoolbox.blocks.spatial` | TR2DELTA, DELTA2TR, POINT2TR, TR2T |
+| `roboticstoolbox.blocks.uav` | MULTIROTOR, MULTIROTORMIXER, MULTIROTORPLOT |
+
+A few worth calling out directly since they appear elsewhere in this wiki:
 
 | Name | Description |
 |------|-------------|
 | ARMPLOT | Animate robot arm using Matplotlib |
-| CTRAJ | Cartesian trajectory |
-| CIRCLEPATH | circular trajectory |
-| DELTA2TR | spatial displacement to SE(3) |
-| FDYN | manipulator forward dynamics |
-| FDYN_X | manipulator forward dynamics in task space |
-| FKINE | manipulator forward kinematics trajectory |
-| GRAVLOAD | manipulator forward kinematics trajectory |
+| VEHICLEPLOT | Animate a wheeled vehicle's pose using Matplotlib |
 | BICYCLE | Bicycle kinematics as for a car-like vehicle |
 | UNICYCLE | Unicycle kinematics |
 | DIFFSTEER | Differential-steer kinematics with wheel speed inputs |
 | MULTIROTOR | Dynamics of a multi-rotor drone |
 
-## Machine Vision
+## Machine Vision (from MVTB)
+
+| Module | Blocks |
+|--------|--------|
+| `machinevisiontoolbox.blocks.camera` | CAMERA, VISJAC_P, ESTPOSE_P, IMAGEPLANE |
 

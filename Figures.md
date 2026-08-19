@@ -9,7 +9,7 @@ This page summarizes bdsim graphics behavior for both users and developers.
 - render live figures during simulation
 - animate during `run(...)` when `animation=True`
 - keep windows open at run end when `hold=True`
-- save movie output for blocks configured with `movie=...` (requires `ffmpeg`)
+- save movie output for blocks configured with `movie=...` (requires `ffmpeg`) — see [Animation and movies](Animation-and-movies) for a walkthrough, including headless/CI recording
 
 ### Runtime options that affect graphics
 
@@ -55,7 +55,7 @@ High-level control points are:
 
 - `BDSim.run(...)` in `src/bdsim/run_sim.py`
 - `Runner.done(...)` in `src/bdsim/components.py`
-- `GraphicsBlock.step()/done()` in `src/bdsim/block.py`
+- `GraphicsBlock.step()/done()` in `src/bdsim/graphics_block.py`
 
 During animated runs, the scheduler posts frame callbacks that call
 `display_manager.refresh()`.

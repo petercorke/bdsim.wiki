@@ -10,12 +10,15 @@ The class defining the block must subclass one of:
 
 - `SourceBlock`, output is a constant or function of time. For example, `CONSTANT` blocks and `WAVEFORM` generator blocks
 - `SinkBlock`, input only. For example, `PRINT` blocks or `NULL` blocks.
-- `GraphicsBlock`, a subclass of `Sink` for blocks that produce graphical output.  For example `SCOPE` blocks.
+- `GraphicsBlock`, a subclass of `SinkBlock` for blocks that produce graphical output.  For example `SCOPE` blocks.
 - `FunctionBlock`, output is a direct function of input. For example `GAIN` blocks or `FUNCTION` blocks.
 - `ContinuousBlock`, output is a function of state (no direct pass through).  For example `LTI_SISO` blocks.
 - `SampledBlock`, output is a function of state (no direct pass through).  For example `LTI_SISO_S` blocks.
 
-which are imported by `bdsim.components`. These classes all subclass `Block`.
+`SourceBlock`, `SinkBlock`, `FunctionBlock`, `ContinuousBlock` and `SampledBlock` are all importable
+from `bdsim.components`. `GraphicsBlock` is the odd one out — it lives in `bdsim.graphics_block` (and
+is re-exported from `bdsim.block_types`), kept separate deliberately so the core block hierarchy
+doesn't carry a hard `matplotlib` dependency. These classes all subclass `Block`.
 
 All block classes have names starting with a capital letter, and if long can use camel case, eg. the `GAIN` block is a defined by a class
 called `Gain`.  Upper case acronyms are retained, eg. `LTI_SISO`.

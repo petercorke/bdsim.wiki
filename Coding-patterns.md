@@ -112,11 +112,13 @@ In the patterns above the blocks are created by factory methods of the `bd` obje
 
 ``` python
 import bdsim
+from bdsim.blockdiagram import BlockDiagram
 from bdsim.blocks import Sum, Gain, Scope, LTI_SISO, Step
 
 sim = bdsim.BDSim(load=False, animation=True)  # create simulator, don't dynamically load blocks
 
-bd = sim.blockdiagram()  # create an empty block diagram
+bd = BlockDiagram(name="main")  # create an empty block diagram directly, bypassing sim.blockdiagram()
+bd.runtime = sim                # sim.blockdiagram() would normally set this for us
 
 # define the blocks
 demand = Step(T=1, name="demand", bd=bd)
@@ -125,13 +127,18 @@ gain = Gain(10, bd=bd)
 plant = LTI_SISO(0.5, [2, 1], name="plant", bd=bd)
 scope = Scope(styles=["k", "r--"], loc="lower right", bd=bd)
 ```
-We need to tell each block which block diagram it belongs to by passing in the `bd` argument.  See `examples/eg1b.py` for a runnable example of this approach.
+We need to tell each block which block diagram it belongs to by passing in the `bd` argument.
+
+We construct `BlockDiagram` directly here rather than calling `sim.blockdiagram()` — with `load=False`
+no block library was loaded, and `sim.blockdiagram()` currently asserts that one exists (it needs it to
+bind the upper-case factory methods we're deliberately not using), so it will raise `AssertionError`
+even though we don't need those factory methods. Constructing `BlockDiagram` directly sidesteps that,
+but means we then have to set `bd.runtime = sim` ourselves, since that's normally done inside
+`sim.blockdiagram()` too. This is a rough edge in the current API worth simplifying — the underlying
+capability works fine once you know the workaround.
 
 Implicit wiring using Python operators can be used with this programming pattern.
 
 This approach might be advantageous when running in an environment that cannot support the dynamic block loading, perhaps an
 embedded system running Micro/Circuit Python.  This would allow enormous simplification of the `BDSim` class, but this is not part
 of the current development path.
-
-        ,
-        toolboxes: bool = True,

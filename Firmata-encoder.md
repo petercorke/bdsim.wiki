@@ -1,16 +1,20 @@
 # Installing encoder support for `ConfigurableFirmata`
 
+> **Not yet consumed by bdsim.** This page covers Arduino-side firmware setup only. There is
+> currently no encoder support in bdsim's Python code — no `ENCODER` block and no
+> encoder-handling in the Firmata provider — on `main` or on `feat/realtime`. Complete this
+> setup and you'll have working firmware, but nothing in bdsim reads it yet.
 
 ## Install Arduino libraries
 
 Go to Arduino library manager and install these two libraries
 
 
-![install encoder](/figs/encoder-stoffgen.png)
+![install encoder](figs/encoder-stoffgen.png)
 
 and
 
-![install ConfigurableFirmata](/figs/ConfigurableFirmata.png)
+![install ConfigurableFirmata](figs/ConfigurableFirmata.png)
 
 It is important to choose 2.x for `ConfigurableFirmata`, since 3.x does not support the encoder device.
 

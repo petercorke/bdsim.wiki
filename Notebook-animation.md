@@ -39,11 +39,11 @@ Simulation complete ────────────────────
 |---|---|
 | `SCOPE`, `SCOPEXY` | 2-D matplotlib line plots |
 | `ARMPLOT` (roboticstoolbox) | 3-D Puma/robot arm pose |
-| `VEHICLEPLOT` | 2-D vehicle trajectory |
+| `VEHICLEPLOT` (roboticstoolbox) | 2-D vehicle trajectory |
 
 ### Simulation duration and frame rate
 
-`animation_rate` (default 10 Hz) controls how often the display is refreshed for continuous-time blocks.  For sampled/discrete blocks (e.g. `ARMPLOT` driven by a `clock`) each clock tick produces one frame.
+`animation_rate` (default 20 Hz) controls how often the display is refreshed for continuous-time blocks.  For sampled/discrete blocks (e.g. `ARMPLOT` driven by a `clock`) each clock tick produces one frame. See [Time stepping](Time-stepping) for how this cadence actually interacts with the integrator, including a real performance cost from setting it too high.
 
 ```python
 sim = bdsim.BDSim(animation=True, animation_rate=20)  # 20 Hz refresh
@@ -117,8 +117,12 @@ The backend is detected once at run start:
 ```python
 import matplotlib
 backend = matplotlib.get_backend().lower()
-simstate.notebook_backend = "inline" in backend or "agg" in backend
+simstate.notebook_backend = any(
+    token in backend for token in ("inline", "widget", "ipympl", "nbagg", "notebook")
+)
 ```
+(deliberately matches `nbagg`, not bare `agg` — a headless `Agg` backend used for CI/scripted runs is
+not a notebook backend, even though it shares four letters with `nbagg`.)
 
 ### PyPlot patches for ArmPlot (`src/bdsim/notebook_patches.py`)
 

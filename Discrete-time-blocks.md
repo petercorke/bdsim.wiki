@@ -26,14 +26,19 @@ A system can have multiple clocks.
 The clock provided to a block dictates that its output is updated only when its `clock`
 ticks.  Other blocks in the diagram see the block's outputs as constant until the next tick.
 
+After a run, each clock's state trajectory shows up nested under `out.<clockname>` — see
+[Simulation results](Simulation-results) for the full `out.<clockname>.X` layout, and how it differs
+from the top-level, continuous-state `out.x`.
+
 # Under the hood
 
-A `Clock` object has a method
+A `Clock` object computes the time of its k'th tick with
 
 ```
-next(t)
+clock.time(k)   # == k * T + offset
 ```
-which returns the time of its next sample that is greater than `t`.
 
-
-This mechanism is shared with the [event queue](Event-handling) which is used to support discontinuous inputs.
+Each clock tracks its own tick index in the runtime state, and `clock.next_event(simstate)` computes
+the time of the *next* tick from that index and pushes it onto the simulator's event queue via
+`simstate.declare_event(clock, t)` — the same shared queue used to support discontinuous inputs and
+animation/movie frames, see [Time stepping](Time-stepping).

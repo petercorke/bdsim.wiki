@@ -14,7 +14,7 @@ For those few blocks that do need to know about their operating environment we p
 
 # Runtimes
 
-Currently there are two runtimes
+Currently there is one runtime on `main`:
 
 ```
 import bdsim
@@ -23,20 +23,24 @@ sim = bdsim.BDSim()
 ```
 which returns a `BDSim` instance.
 
+A second runtime, `BDRealTime`, is under development on the `feat/realtime` branch (not yet
+merged — see [Real-time control](Real-time-control) and [Real-time overview](Real-time-overview)),
+and is intended to fit the same pattern:
+
 ```
 import bdsim
 
 rt = bdsim.BDRealTime()
 ```
-which returns a `BDRealTime ` instance.
+returning a `BDRealTime` instance.
 
-A block diagram is created by the `block diagram` factory method of any runtime
+A block diagram is created by the `blockdiagram` factory method of any runtime
 
 ```
 bd = sim.blockdiagram()
 ```
 
-or
+or, once `BDRealTime` lands,
 
 ```
 bd = rt.blockdiagram()
@@ -67,13 +71,17 @@ bd.run(sim)
 
 A grab bag of state variables are kept within a simulator state object. In general blocks shouldn't need access to this, but just in case, a references is passed to methods of blocks at run-time as the named parameter `simstate`.  
 
+(This is the internal, during-a-run state object — not to be confused with the `out` object `run()`
+*returns* once the run finishes, which is a plain results container; see
+[Simulation results](Simulation-results) for that.)
+
 The state object is specific to the particular run-time.  Key elements for the simulation runtime `BDSimState` are:
 
 | Attribute | Purpose |
 | --------- | ------- |
 | `.T`      | maximum simulation time |
-| `.dt`     | fixed time step for simulation |
+| `.dt`     | optional output sample interval, used to build the `solve_ivp` `t_eval` grid — the default integrator (RK45) is variable-step, so there is no general fixed time step |
 | `.options` | `Options` instance with attributes for option values | 
 
-For the realtime runtime the state object is of `BDRealTimeState` type.
+For the real-time runtime (once `BDRealTime` lands) the state object will be of `BDRealTimeState` type.
 

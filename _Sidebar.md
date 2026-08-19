@@ -1,33 +1,34 @@
 ## Using bdsim
 
 - [Home](Home)
+- [API reference (Sphinx)](https://petercorke.github.io/bdsim/)
 - [Control Systems Magazine article](Control-systems-magazine-article)
-- [FAQ](FAQ)
-- [Changes](Changes)
 - [Adding blocks](Adding-blocks)
 - [Block path](Block-path)
 - [Connecting blocks](Connecting-blocks)
 - [Subsystems](Subsystems)
 - [Compiling](Compiling)
 - [Running](Running)
+- [Simulation results](Simulation-results)
 - [Runtime options](Runtime-options)
+- [Environment variables](Environment-variables)
 - [Discrete-time blocks](Discrete-time-blocks)
 - [Figures](Figures)
 - [Notebook animation](Notebook-animation)
+- [Animation and movies](Animation-and-movies)
 - [PID control](PID-control)
 - [Coding patterns](Coding-patterns)
 
 ### Under the hood
 
 - [Block methods and attributes](Block-methods-and-attributes)
-- [Event handling](Event-handling)
-- [Discrete-time dynamics](Discrete-time-dynamics)
+- [Time stepping: integration, animation & events](Time-stepping)
 - [Blocks, wires and plug](Blocks,-Wires-and-Plugs)
-- [Discrete-time blocks](Discrete-time-blocks)
+- [Graphics blocks](Graphics-blocks)
 - [Evaluation](Evaluation)
 - [Runtimes and simulator state](Runtimes-and-simulator-state)
 - [Creating a new block](Creating-a-new-block)
-- [Future & related work](Future-&-related-work)
+- [Related packages](Related-packages)
 
 ## Using bdedit
 
@@ -38,8 +39,9 @@
 
 ## Real-time control
 
-Under development on `feat/realtime` branch
+Under development on `feat/realtime` branch, planned for release before end of 2026.
 
+- [Real-time overview](Real-time-overview)
 - [Real-time control](Real-time-control)
   - [Real-time providers](Real-time-providers)
     - [Real-time provider: Raspberry Pi GPIO](Real-time-provider-rpi)

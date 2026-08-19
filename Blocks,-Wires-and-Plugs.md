@@ -20,18 +20,21 @@ bike = bd.BICYCLE(x0=[5, 2, 0])
 ```
 
 represents a dynamic model of a vehicle with bicycle kinematics.
-`bike` an instance of a `Bicycle` class which is a subclass of `Transfer` (transfer function or stateful block) which is a subclass of `Block`.
+`bike` an instance of a `Bicycle` class which is a subclass of `ContinuousBlock` (a stateful block, in this case describing continuous-time dynamics) which is a subclass of `Block`. (Older code may reference `TransferBlock` — that's now a deprecated alias *for* `ContinuousBlock`, not a separate class in between.)
 
-This particular block has two input ports and two output ports.  Blocks have many attributes but key ones are:
+This particular block has two input ports and one output port — its output is a single 3-element array `(x, y, θ)`, not three separate ports. Blocks have many attributes but key ones are:
 
-- `blockclass` either `'sink'`, `'source'`, `'function'`, `'continuous'`, `'sampled'` or `'subsystem'`
+- `blockclass` either `'sink'`, `'source'`, `'function'`, `'continuous'`, `'sampled'`, `'subsystem'` or `'graphics'`
 - `type` the block type, eg. `'bicycle'` or `'constant'`
 - `nin` number of input ports, would be 0 for a source
 - `nout` number of output ports, would be 0 for a sink
-- `nstates` number of states, 0 for everything except a `Transfer` subclass block
+- `nstates` number of states, 0 for everything except a `ContinuousBlock` or `SampledBlock` subclass
 - `name` the name optionally assigned by the user
-- `x` the state vector, for `Transfer` subclass only, as a numpy array
 - `bd` a reference to the `Simulation` instance in which this block was instantiated
+
+There's no public `x`/state attribute — a stateful block's state lives in internal, underscore-prefixed
+attributes (`_x0` for the initial state, `_x_view` for the live value during a run) that aren't meant for
+direct external access; see [Evaluation](Evaluation) for how state is actually threaded through during a run.
 
 ## Plugs
 

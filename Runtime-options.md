@@ -1,41 +1,68 @@
 # Runtime options
 
-The runtime behaviour is controlled by a number of options:
+There are a number of run-time options which can be set from the code or the command line.
 
-| Option | Default | Switch | Switch | Description |
-| ------ | ------- |--------| ------ | ----------- |
-| `backend` | None | `-b` | `--backend` |Matplotlib backend to use, default is OS specific |
-| `tiles` | '3x4' | `-t RxC` | `--tiles RxC` | Size of grid to tile plots |
-| `graphics` | True | `+g` `-g` | `--graphics` `--no-graphics` | Plots are disabled/enabled |
-| `animation` | False | `+a` `-a` | `--animation` `--no-animation` | Animations are disabled/enabled, otherwise only final value is displayed |
-| `hold` |  True | `+H` `-H` | `--hold` `--no-hold` | Hold all plots at end of run |
-| `shape` | None | | `--shape WxH` | Shape of each plot |
-| `altscreen` | True | `+A` `-A`  | `--altscreen` `--no-altscreen` | Place grid of plots on second monitor |
-| `progress` | True | `-p` | `--no-progress` | Disable progress bar in terminal |
-| `debug` | '' | `-d FLAGS` |  `--debug FLAGS` | Specify debug functionality by string of single-letter codes |
-| `simtime` | None | `-S T` | `--simtime T` | Maximum simulation time |
-| `verbose` | False |`-v` | `--verbose` | Display additional information |
-| `quiet`   | False |`-q` | `--quiet` | Suppress display of information such as reports |
-| `set` | [] | `-s block.param=value` | `--set block.param=value` |  Override block parameters with  |
-| `outfile` | None | `-o` |  | Set output file to `bd.out` |
-| `outfile` | None |  |  `--out FILE` | Set output file to `FILE` |
+| Command line switch | Argument to `BDSim` |  Default |  Behaviour |
+|---------------------|---------------------|----------|-------------------------------------|
+| `--graphics`, `+g`|     `graphics` |  True    |  enable graphical display|
+| `--no-graphics`, `-g`|     `graphics` | True    |  disable graphical display|
+| `--animation`, `+a` |     `animation` | False   |   update graphics at each time step (implies `--graphics`)|
+| `--no-animation`, `-a` |     `animation` | False   |   don't update graphics at each time step|
+| `--no-progress` |    `progress`  | True    |  do not display simulation progress bar|
+| `--quiet`, `-q` |    `quiet`  | False    |  suppress reports and the progress bar|
+| `--backend BE`, `-b BE`      |   `backend`   | `None` (OS-specific) | Matplotlib backend; give no argument or `list`/`help` to print available backends|
+| `--hold`, `+H` / `--no-hold`, `-H` | `hold` | True | hold graphics windows open in `done()` |
+| `--altscreen`, `+A` | `altscreen` | True | put scope windows on second screen |
+| `--no-altscreen`, `-A` | `altscreen` | True | put scopes on main screen |
+| `--tiles RxC`, `-t RxC` | `tiles`   |  `None`  |   window tiling as `RxC` or one of `square`/`wide`/`tall`|
+| `--shape WxH` | `shape`   |  `None`  |   window size as `WxH`, defaults to the matplotlib default|
+| `--movies DIR`, `-m DIR` / `--no-movies` | `movies` | `None` | record all graphics blocks to MP4 files in `DIR` (default `.` if given with no argument) — see [Animation and movies](Animation-and-movies) |
+| `--animation-rate HZ` | `animation_rate` | 20.0 | target interactive update cadence for animation/debugger — see [Time stepping](Time-stepping) |
+| `--simtime T`, `-S T` | `simtime` | `None` | simulation time, as `T` or `T,dt` |
+| `--set block:param=value`, `-s ...` | `setparam` | `[]` | override a block parameter (repeatable) |
+| `--global var=value` | `setglob` | `[]` | override a global variable used by `.bd`-file parameter expressions (repeatable) |
+| `--blocks` | `blocks` | False | display all discovered blocks at startup, then continue |
+| `--verbose`, `-v`  |      `verbose` |  False   |  be verbose|
+| `--debug F`, `-d F` |     `debug`   |  `""`    |    debug flag string, see [Running](Running#debug-options)|
+| `--pickle FILE`, `-p FILE` | `outfile` | `None` | write results as a pickle file (default filename `bd.out` if given with no argument) |
+| `--out FILE`, `-o FILE` | `outfile` | `None` | **deprecated**, use `--pickle`/`-p` |
+| `--json FILE`, `-j FILE` | `jsonfile` | `None` | write results as JSON (default filename `bd.json` if given with no argument) |
+| `--dt DT` | `dt` | `None` | output sample interval used to build the `solve_ivp` `t_eval` grid |
+| `--atol`, `--rtol`, `--max-step DT`, `--method NAME` | `atol`, `rtol`, `max_step`, `method` | solver defaults | passed through to `scipy.integrate.solve_ivp` (method defaults to `RK45`) |
 
-The options can be specified by a number of mechanisms, and in decreasing priority order:
+**Note:** `-p` is `--pickle` (write results to a file), *not* a progress-bar toggle — the no-progress
+switch has no short form. This is a common trip-up since older versions used `-p` for progress.
 
-* command line options
-* code options
-* environment variable `BDSIM` is a comma or semi-color separated list of `key=value` pairs
-* code defaults as per the table above
+## Setting options
+
+Options can be set in the code at constructor time
+```
+sim = bdsim.BDSim(progress=False) # disable progress bar
+```
+or later by
+```
+sim.set_options(progress=False) # disable progress bar
+```
+Options can be set from the command line, and they override any code options
+```
+% ./eg1.py --no-progress
+```
 
 Command line switches are of the form:
 * `+X` or `--option` to set True (enable)
 * `-X` or `--no-option` to set False disable
 
-Code options are of the form:
+To prevent `BDSim` "taking" the command line options pass the option
 ```
-bd.options.set(option=value)
-bd.options.set(option1=value1, option2=value2, ...)
+sim = BDSim(sysargs=False, ...)
 ```
+and explicitly set the other options in code instead.
 
-The `set` option is not yet implemented.
+## Precedence
 
+The options can be specified by a number of mechanisms, and in decreasing priority order:
+
+* command line options
+* code options
+* the [`BDSIM` environment variable](Environment-variables), a comma- or semicolon-separated list of `key=value` pairs
+* code defaults as per the table above

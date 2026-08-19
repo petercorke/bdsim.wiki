@@ -42,15 +42,15 @@ Once the diagram is compiled we can display various reports that describe the mo
 ├─────────┼────┼────┼──────────┼────────┼────────┼─────────────┤
 │ demand@ │ 0  │ 0  │ step     │        │        │             │
 ├─────────┼────┼────┼──────────┼────────┼────────┼─────────────┤
-│ gain.0  │ 0  │ 0  │ gain     │ 0      │ sum.0  │ float64     │
+│ gain.0  │ 0  │ 0  │ gain     │ 0      │ sum.0  │ float       │
 ├─────────┼────┼────┼──────────┼────────┼────────┼─────────────┤
-│ plant   │ 1  │ 0  │ lti_siso │ 0      │ gain.0 │ float64     │
+│ plant   │ 1  │ 0  │ lti_siso │ 0      │ gain.0 │ float       │
 ├─────────┼────┼────┼──────────┼────────┼────────┼─────────────┤
-│ scope.0 │ 0  │ 0  │ scope    │ 0      │ plant  │ float64     │
+│ scope.0 │ 0  │ 0  │ scope    │ 0      │ plant  │ float       │
 │         │    │    │          │ 1      │ demand │ int         │
 ├─────────┼────┼────┼──────────┼────────┼────────┼─────────────┤
 │ sum.0   │ 0  │ 0  │ sum      │ 0      │ demand │ int         │
-│         │    │    │          │ 1      │ plant  │ float64     │
+│         │    │    │          │ 1      │ plant  │ float       │
 └─────────┴────┴────┴──────────┴────────┴────────┴─────────────┘
 ```
 It lists each block (column 1) and describes which blocks its inputs are connected to.
@@ -58,8 +58,9 @@ It lists each block (column 1) and describes which blocks its inputs are connect
 A more detailed report, sometimes useful for debugging, is
 
 ``` python
-    bd.report()
+    bd.report_lists()
 ```
+(`bd.report()` still works but is deprecated in favour of `report_lists()`.)
 
 ``` text
 Blocks::
@@ -72,21 +73,23 @@ Blocks::
 │  2 │  gain.0 │   1 │    1 │      0 │       0 │ gain     │
 │  3 │   plant │   1 │    1 │      1 │       0 │ lti_siso │
 │  4 │ scope.0 │   2 │    0 │      0 │       0 │ scope    │
+├────┼─────────┼─────┼──────┼────────┼─────────┼──────────┤
+│    │   total │     │      │      1 │       0 │          │
 └────┴─────────┴─────┴──────┴────────┴─────────┴──────────┘
 
 
 Wires::
 
-┌────┬──────┬──────┬──────────────────────────┬─────────┐
-│ id │ from │  to  │       description        │  type   │
-├────┼──────┼──────┼──────────────────────────┼─────────┤
-│  0 │ 0[0] │ 1[0] │ demand[0] --> sum.0[0]   │ int     │
-│  1 │ 0[0] │ 4[1] │ demand[0] --> scope.0[1] │ int     │
-│  2 │ 3[0] │ 1[1] │ plant[0] --> sum.0[1]    │ float64 │
-│  3 │ 1[0] │ 2[0] │ sum.0[0] --> gain.0[0]   │ float64 │
-│  4 │ 2[0] │ 3[0] │ gain.0[0] --> plant[0]   │ float64 │
-│  5 │ 3[0] │ 4[0] │ plant[0] --> scope.0[0]  │ float64 │
-└────┴──────┴──────┴──────────────────────────┴─────────┘
+┌────┬──────┬──────┬──────────────────────────┬───────┐
+│ id │ from │  to  │       description        │ type  │
+├────┼──────┼──────┼──────────────────────────┼───────┤
+│  0 │ 0[0] │ 1[0] │ demand[0] --> sum.0[0]   │ int   │
+│  1 │ 0[0] │ 4[1] │ demand[0] --> scope.0[1] │ int   │
+│  2 │ 3[0] │ 1[1] │ plant[0] --> sum.0[1]    │ float │
+│  3 │ 1[0] │ 2[0] │ sum.0[0] --> gain.0[0]   │ float │
+│  4 │ 2[0] │ 3[0] │ gain.0[0] --> plant[0]   │ float │
+│  5 │ 3[0] │ 4[0] │ plant[0] --> scope.0[0]  │ float │
+└────┴──────┴──────┴──────────────────────────┴───────┘
 ```
 
 # Dataflow graph

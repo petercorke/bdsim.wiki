@@ -56,7 +56,7 @@ Since no `bdsim` transfer function block can have feed through, we have to expre
 pid_proportional = bd.GAIN()      # proportional block
 pid_deriv = bd.DERIV()            # derivative block
 pid_integrator = bd.INTEGRATOR()  # integrator block
-pid_sum = bd.SUM("+++).           # sum of all three blocks
+pid_sum = bd.SUM("+++")           # sum of all three blocks
 
 bd.connect(U, pid_proportional[0], pid_deriv[0], pid_integrator[0])
 bd.connect(pid_proportional[0], pid_sum[0])
@@ -68,7 +68,10 @@ noting that the `DERIV` block is itself a subsystem.
 The `PID` block implements this scheme and supports a number of options such as:
 
 * a reduced controller that leaves out some blocks for the PI or PD cases
-* an integral band, the integrator is only enabled when the error magnitude is below a threshold
-* bounds on the integrator state
+* bounds on the integrator state (`I_limit`)
+
+The sampled-time counterpart, `PID_S`, additionally supports an integral band (`I_band`) — the
+integrator is only enabled when the error magnitude is below a threshold — which the continuous `PID`
+block used above doesn't have.
 
 See `examples/pid.py` for an example that uses the `PID` block.
