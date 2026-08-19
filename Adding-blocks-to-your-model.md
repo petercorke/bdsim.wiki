@@ -22,6 +22,8 @@ is a gain block represented by an instance of the class `Gain`
 ```
 which has the class hierarchy `Gain` &rarr; `FunctionBlock` &rarr; `Block`.
 
+[[Block-catalog]] shows how to obtain a list of all available blocks.
+
 Blocks belong to several main subclasses:
 
 # Standard blocks
