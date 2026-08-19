@@ -1,11 +1,11 @@
-![plugs and wires](https://github.com/petercorke/bdsim/raw/master/figs/ENIAC.jpg)
+![plugs and wires](https://github.com/petercorke/bdsim/raw/main/docs/figs/ENIAC.jpg)
 
 # Blocks, Wires and Plugs
 
 
 The key elements in `bdsim` are blocks, plugs and wires.  They are metaphors for physical plug-board wiring as shown below.
 
-![plugs and wires](https://raw.github.com/petercorke/bdsim/master/figs/plugs_and_wires.svg)
+![plugs and wires](https://github.com/petercorke/bdsim/raw/main/docs/figs/plugs_and_wires.svg)
 
 The top wire has a single 'conductor'. The bottom wire is a bundle with two 'conductors', it actually gets turned into two single 
 conductor wires.
@@ -55,6 +55,6 @@ A wire has attributes:
 
 # Data structures
 
-![plugs and wires](https://github.com/petercorke/bdsim/raw/master/figs/data_structures.svg)
+![plugs and wires](https://github.com/petercorke/bdsim/raw/main/docs/figs/data_structures.svg)
 
 The top half shows the relevant data structures after a wire connects two blocks.  The wire object has references to a pair of plugs, and they each reference a block and contain the port number.

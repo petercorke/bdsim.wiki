@@ -5,7 +5,7 @@ At `compile` time the block diagram is analysed to create an execution plan.  Th
 * `bd.report_schedule()` as a formatted table
 * `bd.schedule_dotfile('plan.dot')` as a [GraphViz](https://graphviz.org) graph, for example
 
-![Execution plan](https://github.com/petercorke/bdsim/raw/master/figs/plan.png)
+![Execution plan](https://github.com/petercorke/bdsim/raw/main/docs/figs/plan.png)
 
 This is a [data flow graph](https://en.wikipedia.org/wiki/Dataflow) and arcs represent data dependencies.
 Each column of this graph represents an execution step.    All blocks executed in the same step could be executed in parallel since they are not dependent on each other.

@@ -95,7 +95,7 @@ Wires::
 # Dataflow graph
 When executing a block diagram, a block cannot be evaluated until its input values have been computed.  To achieve this an execution plan is created, essentially a dataflow graph.  All blocks in the first column are evaluated first (sources and stateful blocks), then the second column and so on.
 
-![block diagram](https://github.com/petercorke/bdsim/raw/master/figs/plan.png)
+![block diagram](https://github.com/petercorke/bdsim/raw/main/docs/figs/plan.png)
 
 The dataflow graph can be displayed in a simple tabular format
 ```
