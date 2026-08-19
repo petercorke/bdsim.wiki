@@ -1,3 +1,5 @@
+Documentation for all blocks can be found [here](https://petercorke.github.io/bdsim/bdsim.blocks.html).
+
 To see a list of available blocks from the command line use
 
 ```shell
@@ -21,7 +23,6 @@ roboticstoolbox.blocks.uav..............: MULTIROTOR MULTIROTORMIXER MULTIROTORP
 machinevisiontoolbox.blocks.camera......: CAMERA VISJAC_P ESTPOSE_P IMAGEPLANE 
 ```
 
-Documentation for all blocks can be found [here](https://petercorke.github.io/bdsim/bdsim.blocks.html).
 The first part of each line is the module in which the block was defined and you can read the source code.  For example, the module `bdsim.blocks.functions` is [`src/bdsim/blocks/functions.py`](https://github.com/petercorke/bdsim/blob/main/src/bdsim/blocks/functions.py).  `roboticstoolbox` and `machinevisiontoolbox` are blocks defined by the [Robotics Toolbox](https://github.com/petercorke/robotics-toolbox-python) and [Machine Vision Toolbox](https://github.com/petercorke/machinevision-toolbox-python) respectively, in their `src/.../blocks` folder.
 
 This script (installed with `bdsim`) invokes the dynamic block loader and displays the list of blocks that were loaded.  It is equivalent to this short script:
