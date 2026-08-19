@@ -24,7 +24,7 @@
 
 - [Block methods and attributes](Block-methods-and-attributes)
 - [Time stepping: integration, animation & events](Time-stepping)
-- [Blocks, wires and plug](Blocks,-Wires-and-Plugs)
+- [Blocks, wires and plugs](Blocks,-Wires-and-Plugs)
 - [Graphics blocks](Graphics-blocks)
 - [Evaluation](Evaluation)
 - [Runtimes and simulator state](Runtimes-and-simulator-state)
