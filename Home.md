@@ -10,7 +10,7 @@ This Python package enables modelling and simulation of continuous-time, discret
 
 We first sketch the dynamic system we want to simulate as a block diagram, for example this simple first-order system
 
-![block diagram](https://github.com/petercorke/bdsim/raw/master/figs/bd1-sketch.png)
+![block diagram](https://github.com/petercorke/bdsim/raw/main/docs/figs/bd1-sketch.png)
 
 which we can express concisely with `bdsim` as (see [`bdsim/examples/eg1.py`](https://github.com/petercorke/bdsim/blob/master/examples/eg1.py)
 
