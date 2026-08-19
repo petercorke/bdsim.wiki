@@ -1,5 +1,8 @@
 ![plugs and wires](https://github.com/petercorke/bdsim/raw/main/docs/figs/ENIAC.jpg)
 
+_ENIAC (1946) being programmed with plugs and wires by Betty Jennings and Frances Bilas._
+
+
 # Blocks, Wires and Plugs
 
 
