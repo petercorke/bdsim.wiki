@@ -28,6 +28,8 @@ out = sim.run(bd, 10)
 See [Simulation results](Simulation-results) for what's in `out` — state trajectories, watched
 signals, and run statistics.
 
+The `run` method has lots of options (see the online documentation).  Any signal in the model can be added to the simulation results object by [[Watching-a-simulation-variable]].
+
 The separation is designed to make it possible to execute a block diagram on a low-end platform, with no graphics, or perhaps even no operating system (eg. MicroPython).
 
 # Ways to invoke a bdsim script
