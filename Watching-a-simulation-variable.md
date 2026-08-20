@@ -34,7 +34,7 @@ The ``watch`` argument is a list of one or more signals whose value during simul
 
 - a `Block` reference, interpreted as output port 0. eg. `gain` in the example above
 - a `Plug` reference (block with port index) eg. `plan[0]` in the example above
-- a string of the form ``"blockname[i]"`` — output port *i* of the named block. eg. `"myplant[0]"` in the example above
+- a string of the form ``"blockname[i]"`` — output port *i* of the named block. eg. `"myplant[0]"` in the example above. This is particularly useful for watching a signal that is embedded deep in some nested `SUBSYSTEM` block for which you do not have an object reference.  Signals in these nested blocks all have unique names which can be seen in any report about the system.
 
 > [!WARNING]
 > We can only watch block outputs, not block inputs.
