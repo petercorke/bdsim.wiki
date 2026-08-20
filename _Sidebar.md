@@ -10,6 +10,7 @@
 - [Subsystems](Subsystems)
 - [Compiling](Compiling)
 - [Running](Running)
+- [Watching a simulation variable](Watching-a-simulation-variable)
 - [Simulation results](Simulation-results)
 - [Runtime options](Runtime-options)
 - [Environment variables](Environment-variables)
