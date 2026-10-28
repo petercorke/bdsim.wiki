@@ -9,6 +9,11 @@ by the user with the `name=` argument, otherwise a block will be named `type.i` 
 type of the block (its name in lowercase) and `i` is a unique integer for that `type`.  `i` starts at
 zero and increments by one for each new block of the `type`.
 
+# Signatures
+Compilation ends by evaluating every block once, at `t = 0`, in plan order, and recording the type of the value on every wire.
+This is the wire's *signature*: the Python type, plus the shape and dtype if it is an `ndarray`.  The `source type` column of the summary report below is read from it.
+See [Type inference](Type-inference).
+
 # Subsystem resolution
 A subsystem block is effectively replaced with a **copy** of the blocks that define the subsystem.
 The blocks are all renamed to the name of the parent block followed by a slash follwed by the name of the block within the system.

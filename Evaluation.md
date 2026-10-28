@@ -18,7 +18,7 @@ Step 0 of the plan includes all blocks whose output values are already known:
 
 The plan is executed/evaluated by
 ```
-bd.evaluate(state_map, t, checkfinite=True, sinks=True)
+bd.evaluate(state_map, t, sinks=True, check=None)
 ```
 where `state_map` is a `dict[Block, ndarray]` built by `bd.state_map(x, simstate)` from the integrator's state vector `x`, and `t` is the current simulation time.
 
@@ -26,6 +26,8 @@ Each block, apart from source blocks, has an `input` list whose elements corresp
 During execution the block's `output` method is called and it computes its output as a function of the `input` values and time.
 The result is a list whose elements correspond to the block's output ports which the method returns.
 `evaluate` copies the elements of that list to elements of the `input` list of the blocks it is connected to, as dictated by the block diagram's wiring network.
+
+Unless `check` is false, each output is checked as it is produced: the block returned a list of the right length, a float or complex value is not NaN or Inf, and the value still has the signature recorded when the diagram was compiled.  The default for `check` is the diagram's `check` attribute, which `run` sets from the `check` option; `--no-check` turns the checks off.  See [Type inference](Type-inference).
 
 # Integration
 

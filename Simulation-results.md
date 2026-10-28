@@ -70,6 +70,30 @@ run: `integration_time_points`, `run_interval_calls`, `ydot_calls`, `integrator_
 `events_detected_total`, and `events_detected_by_source`. The same numbers are what gets printed to
 the console at the end of a run when `quiet=False`.
 
+## Saving results to a file
+
+The results can be written to a file by command line switch, so a script does not need changing:
+
+| Switch | Format | Read it back with |
+| ------ | ------ | ----------------- |
+| `-p [FILE]`, `--pickle [FILE]` | Python pickle, default `bd.out` | `pickle.load`; only open pickles you trust |
+| `-j [FILE]`, `--json [FILE]` | JSON text, default `bd.json` | `json.load`; arrays are nested lists |
+| `--npz [FILE]` | NumPy archive, default `bd.npz` | `np.load(file, allow_pickle=False)` |
+
+``` shell
+% ./eg1.py --npz run1.npz
+```
+
+``` python
+data = np.load("run1.npz", allow_pickle=False)
+data["t"], data["x"], data["xnames"]
+```
+
+The `.npz` file is compact, keeps full `float64` precision, and cannot run code when it is loaded.  Every entry is one
+array.  Nested results become keys joined by `/`, for example `clock0/X`, and the hidden fields keep their leading dot,
+for example `.stats/ydot_calls`.  A ragged list of watched signals is stored element by element (`.ywatch/0`,
+`.ywatch/1`).
+
 ## See also
 
 - [Running](Running) for `run()`'s options, including `watch=`.

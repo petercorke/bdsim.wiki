@@ -9,6 +9,7 @@ There are a number of run-time options which can be set from the code or the com
 | `--animation`, `+a` |     `animation` | False   |   update graphics at each time step (implies `--graphics`)|
 | `--no-animation`, `-a` |     `animation` | False   |   don't update graphics at each time step|
 | `--no-progress` |    `progress`  | True    |  do not display simulation progress bar|
+| `--no-check` |    `check`  | True    |  do not check block outputs and derivatives during the run (faster), see [Type inference](Type-inference#run-time-checks)|
 | `--quiet`, `-q` |    `quiet`  | False    |  suppress reports and the progress bar|
 | `--backend BE`, `-b BE`      |   `backend`   | `None` (OS-specific) | Matplotlib backend; give no argument or `list`/`help` to print available backends|
 | `--hold`, `+H` / `--no-hold`, `-H` | `hold` | True | hold graphics windows open in `done()` |
@@ -27,6 +28,7 @@ There are a number of run-time options which can be set from the code or the com
 | `--pickle FILE`, `-p FILE` | `outfile` | `None` | write results as a pickle file (default filename `bd.out` if given with no argument) |
 | `--out FILE`, `-o FILE` | `outfile` | `None` | **deprecated**, use `--pickle`/`-p` |
 | `--json FILE`, `-j FILE` | `jsonfile` | `None` | write results as JSON (default filename `bd.json` if given with no argument) |
+| `--npz FILE` | `npzfile` | `None` | write results as a NumPy `.npz` archive (default filename `bd.npz` if given with no argument), see [Simulation results](Simulation-results#saving-results-to-a-file) |
 | `--dt DT` | `dt` | `None` | output sample interval used to build the `solve_ivp` `t_eval` grid |
 | `--atol`, `--rtol`, `--max-step DT`, `--method NAME` | `atol`, `rtol`, `max_step`, `method` | solver defaults | passed through to `scipy.integrate.solve_ivp` (method defaults to `RK45`) |
 

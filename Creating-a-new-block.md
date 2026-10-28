@@ -102,6 +102,8 @@ Every class must provide a number of methods:
     
 - `__init__` mandatory to handle block specific parameter arguments.  Additional common block parameters are handled by the superclasses.
 - `check`, to validate parameter settings
+- `reset`, optional, to restore any state the block keeps in Python at the start of each run
+- `configure`, optional, to prepare for a run using the types and shapes of the signals, see [Type inference](Type-inference)
 - `start`, to setup the block object just before simulation starts
 - `output`, return the block outport valuea as a function of time, state and inputs.
 - `deriv`, for `ContinuousBlock` subclass only, return the state derivative vector as a function of time, state and inputs.
@@ -234,6 +236,25 @@ This method is called before simulation commences and generally doesn't need to 
 The exception is for graphics blocks that need to get access to the graphic subsystem to create a plot window.  Command line options are available in `simstate.options` and the maximum simulation time is `simstate.T`.  
 
 If other methods need `simstate`, which is pretty rare, then the required references should be stashed as a block instance variable in this method, so that it can be accessed later.
+
+### `reset` and `configure` methods
+
+These run at the start of every run, in the order `reset`, `configure`, `start`.  Neither is usually needed.
+
+```
+    def reset(self):
+        # restore state kept in Python, for example a random number generator
+        self.rng = np.random.default_rng(self.seed)
+
+    def configure(self):
+        # the signatures of the ports are known here, but not in __init__
+        shape = self.insig[0].shape      # None unless the input is an ndarray
+        self.buffer = np.zeros(shape)
+```
+
+`reset` must put the block back as it was at construction, so that a second run starts exactly like the first.
+`configure` is the place to use `self.insig` and `self.outsig`; they are `None` if the diagram was compiled with `evaluate=False`.
+Both are described, together with the checks that stop a run if a block misbehaves, on the [Type inference](Type-inference) page.
 
 ## Finishing touches
 

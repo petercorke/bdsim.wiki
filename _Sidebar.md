@@ -28,6 +28,7 @@
 - [Blocks, wires and plugs](Blocks,-Wires-and-Plugs)
 - [Graphics blocks](Graphics-blocks)
 - [Evaluation](Evaluation)
+- [Type inference and run-time checks](Type-inference)
 - [Runtimes and simulator state](Runtimes-and-simulator-state)
 - [Creating a new block](Creating-a-new-block)
 - [Related packages](Related-packages)

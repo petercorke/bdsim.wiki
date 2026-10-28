@@ -25,9 +25,10 @@ The `Block` object and its subclasses are key to `bdsim`.
 | `inport_names` | construction/setup | set symbolic names for input ports |
 | `outport_names` | construction/setup | set symbolic names for output ports |
 | `state_names` | construction/setup | set symbolic names for state variables |
+| `reset` | start of each run, before `configure` | restore the block's own initial internal state (the default does nothing); it does not touch the values on the wires |
+| `configure` | start of each run, after `reset` and before `start` | prepare for the run using the signatures of the ports, `insig` and `outsig`; the default does nothing, see [Type inference](Type-inference) |
 | `start` | simulation start | block-specific startup hook |
 | `check` | simulation start | validate port counts, names, and block initialization |
-| `reset` | simulation start / reset | clear cached outputs and runtime output slots |
 | `done` | simulation end | block-specific cleanup hook |
 | `output` | runtime evaluation | compute outputs for source, function, and continuous blocks |
 | `step` | runtime update | consume inputs for sink and graphics blocks |
@@ -43,7 +44,7 @@ The `Block` object and its subclasses are key to `bdsim`.
 | `source_name` | introspection | return the source driving an input port |
 | `outport_slot` | compile/runtime wiring | access the mutable value slot for an output port |
 | `bind_input_slot` | compile/runtime wiring | bind an input port to an upstream output slot |
-| `_publish_output_values` | runtime evaluation | cache outputs and publish them to bound output slots |
+| `_publish_output_values` | runtime evaluation | cache outputs and publish them to bound output slots; a 1-D `ndarray` of size 1 is collapsed to a scalar here, once |
 | `add_input_wire` | diagram compilation | record a wire entering the block |
 | `add_output_wire` | diagram compilation | record a wire leaving the block |
 | `compile` | diagram compilation | finalize block-local wiring state |
@@ -86,7 +87,6 @@ The `Block` object and its subclasses are key to `bdsim`.
 
 | Method name | Called when | Purpose |
 | ----------- | ----------- | ------- |
-| `reset` | simulation start / reset | clear runtime output cache for stateful blocks |
 | `getstate0` | simulation initialization | return the initial state vector |
 | `setstate` | state-vector assignment | attach the current state slice to the block |
 | `check` | simulation start | validate state dimensions and initialization |
@@ -115,13 +115,15 @@ The `Block` object and its subclasses are key to `bdsim`.
 | `isgraphics` | true if the block is a graphics block |
 | `sources` | upstream blocks driving this block |
 | `inports` | input plugs exposed by the block |
+| `insig` | signatures of the input ports, a list of `Signature` or `None` where the wire is unknown, see [Type inference](Type-inference) |
+| `outsig` | signatures of the output ports, as `insig` |
 | `_inport_names` | internal list of input port labels |
 | `_outport_names` | internal list of output port labels |
 | `_state_names` | internal list of state labels |
 | `_input_wires` | wires connected to each input |
 | `_output_wires` | wires connected to each output |
-| `_inport_slots` | bound runtime value slots for each input |
-| `_outport_slots` | runtime value slots owned by the block outputs |
+| `_inport_slots` | bound runtime value slots for each input; each is the upstream block's output slot, so `insig` is the producer's `outsig` |
+| `_outport_slots` | runtime value slots owned by the block outputs; a slot holds the `value` on the wire and its `signature` |
 | `_output_values` | cached output values |
 | `_x0` | initial state vector for continuous or sampled blocks |
 | `_x_view` | current view onto the active state vector |
