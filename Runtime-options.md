@@ -20,7 +20,8 @@ There are a number of run-time options which can be set from the code or the com
 | `--movies DIR`, `-m DIR` / `--no-movies` | `movies` | `None` | record all graphics blocks to MP4 files in `DIR` (default `.` if given with no argument) — see [Animation and movies](Animation-and-movies) |
 | `--animation-rate HZ` | `animation_rate` | 20.0 | target interactive update cadence for animation/debugger — see [Time stepping](Time-stepping) |
 | `--simtime T`, `-S T` | `simtime` | `None` | simulation time, as `T` or `T,dt` |
-| `--set block:param=value`, `-s ...` | `setparam` | `[]` | override a block parameter (repeatable) |
+| `--set block:param=value`, `-s ...` | `setparam` | `[]` | override a block parameter before the run starts (repeatable). The value is read according to the type of the current value: a number, `true`/`false`, text, a vector `1 2 3` or a matrix `1 2; 3 4`. A block inside a subsystem is `sub/gain.0:K`. `--param` lists what can be set; see [Block parameters](Block-parameters) |
+| `--param` | `param` | False | print a table of every block's parameters, as named for `--set`, and their current values, when the diagram has been compiled (also with `-q`); `bd.report_params()` does the same from code |
 | `--global var=value` | `setglob` | `[]` | override a global variable used by `.bd`-file parameter expressions (repeatable) |
 | `--blocks` | `blocks` | False | display all discovered blocks at startup, then continue |
 | `--verbose`, `-v`  |      `verbose` |  False   |  be verbose|

@@ -20,8 +20,10 @@ The `Block` object and its subclasses are key to `bdsim`.
 | ----------- | ----------- | ------- |
 | `__init__` | construction | set core block metadata such as ports, names, state counts, clock, and owning block diagram |
 | `__init_subclass__` | class definition time | infer block class and validate subclass API consistency |
-| `add_param` | block setup | register a tunable block parameter |
-| `set_param` | parameter update | update a registered parameter |
+| `add_param` | `__init__` | register one parameter, with `when=` it can be set (`anytime`, `setup` or `never`), an optional `validate=` check and `coerce=`; one call per `__init__` argument |
+| `remove_param` | `__init__` | drop a parameter registered by a parent class that does not apply, for example `LTI_SISO` drops the state-space matrices |
+| `set_param` | `--set`, remote tools, code | set a registered parameter, checking the new value against the type of the current one; returns the old value |
+| `parameters` | introspection | the parameters that can be set, `{name: current value}` |
 | `inport_names` | construction/setup | set symbolic names for input ports |
 | `outport_names` | construction/setup | set symbolic names for output ports |
 | `state_names` | construction/setup | set symbolic names for state variables |

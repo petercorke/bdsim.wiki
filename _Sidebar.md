@@ -29,6 +29,7 @@
 - [Graphics blocks](Graphics-blocks)
 - [Evaluation](Evaluation)
 - [Type inference and run-time checks](Type-inference)
+- [Block parameters](Block-parameters)
 - [Runtimes and simulator state](Runtimes-and-simulator-state)
 - [Creating a new block](Creating-a-new-block)
 - [Related packages](Related-packages)

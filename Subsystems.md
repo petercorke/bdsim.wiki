@@ -59,34 +59,54 @@ sim.report(main)
 The report shows the resulting system.  The subsystem has been _inlined_ and we now have a _flat wirelist_
 
 ```
-┌────────────────────┬────┬────┬──────────┬────────┬─────────────────────┬─────────────┐
-│       block        │ nc │ nd │   type   │ inport │       source        │ source type │
-├────────────────────┼────┼────┼──────────┼────────┼─────────────────────┼─────────────┤
-│ constant.0         │ 0  │ 0  │ constant │        │                     │             │
-├────────────────────┼────┼────┼──────────┼────────┼─────────────────────┼─────────────┤
-│ scope.0            │ 0  │ 0  │ scope    │ 0      │ squarer/outport.0   │ float       │
-├────────────────────┼────┼────┼──────────┼────────┼─────────────────────┼─────────────┤
-│ squarer/function.0 │ 0  │ 0  │ function │ 0      │ squarer/inport.0[0] │ float       │
-├────────────────────┼────┼────┼──────────┼────────┼─────────────────────┼─────────────┤
-│ squarer/inport.0   │ 0  │ 0  │ inport   │ 0      │ waveform.0          │ float       │
-│                    │    │    │          │ 1      │ constant.0          │ int         │
-├────────────────────┼────┼────┼──────────┼────────┼─────────────────────┼─────────────┤
-│ squarer/outport.0  │ 0  │ 0  │ outport  │ 0      │ squarer/sum.0       │ float       │
-├────────────────────┼────┼────┼──────────┼────────┼─────────────────────┼─────────────┤
-│ squarer/sum.0      │ 0  │ 0  │ sum      │ 0      │ squarer/function.0  │ float       │
-│                    │    │    │          │ 1      │ squarer/inport.0[1] │ int         │
-├────────────────────┼────┼────┼──────────┼────────┼─────────────────────┼─────────────┤
-│ waveform.0@        │ 0  │ 0  │ waveform │        │                     │             │
-└────────────────────┴────┴────┴──────────┴────────┴─────────────────────┴─────────────┘
+┌────────────────────┬────┬────┬──────────┬────────┬────────────────────┬─────────────┐
+│       block        │ nc │ nd │   type   │ inport │       source       │ source type │
+├────────────────────┼────┼────┼──────────┼────────┼────────────────────┼─────────────┤
+│ constant.0         │ 0  │ 0  │ constant │        │                    │             │
+├────────────────────┼────┼────┼──────────┼────────┼────────────────────┼─────────────┤
+│ scope.0            │ 0  │ 0  │ scope    │ 0      │ squarer/sum.0      │ float       │
+├────────────────────┼────┼────┼──────────┼────────┼────────────────────┼─────────────┤
+│ squarer/function.0 │ 0  │ 0  │ function │ 0      │ waveform.0         │ float       │
+├────────────────────┼────┼────┼──────────┼────────┼────────────────────┼─────────────┤
+│ squarer/sum.0      │ 0  │ 0  │ sum      │ 0      │ squarer/function.0 │ float       │
+│                    │    │    │          │ 1      │ constant.0         │ int         │
+├────────────────────┼────┼────┼──────────┼────────┼────────────────────┼─────────────┤
+│ waveform.0@        │ 0  │ 0  │ waveform │        │                    │             │
+└────────────────────┴────┴────┴──────────┴────────┴────────────────────┴─────────────┘
 
 Note: @ = event source
 ```
 
-(`nc`/`nd` are the block's continuous/discrete state counts; a source port that feeds more than one
-input port, like `squarer/inport.0` above, gets a `[port]` suffix showing which of its output ports
-each row came from.)
+(`nc`/`nd` are the block's continuous/discrete state counts.)
 
-Note that the input and output port blocks are still present in the block diagram.  They are essentially _no op_ blocks that pass the signals through.  They can be useful for diagnostics because we can add the outputs of these blocks to the watch list.  We could just as easily _watch_ any signal inside the subsystem, for example we could watch `squarer/function.0`.
+The `INPORT` and `OUTPORT` blocks are not in the flat network.  They were only the interface between the subsystem and its parent, and compiling replaces them with wires: `squarer/function.0` is wired directly to `waveform.0`, and `scope.0` directly to `squarer/sum.0`.  (Keeping them as blocks that copy their inputs to their outputs once confused the loop detector and the scheduler, since a block with several inputs and outputs looks as if every output depends on every input.)
+
+The subsystem block itself is no longer in the network either, but it is still there to be found by name, `main["squarer"]`, and it records where its signals come from.  `bd.report_subsystems()` lists them:
+
+```
+sim.report(main, type="subsystems")
+```
+
+```
+┌────────────┬─────┬──────────────────┬───────┐
+│    port    │     │      source      │ type  │
+├────────────┼─────┼──────────────────┼───────┤
+│ squarer[0] │ in  │ waveform.0[0]    │ float │
+│ squarer[1] │ in  │ constant.0[0]    │ int   │
+│ squarer[0] │ out │ squarer/sum.0[0] │ float │
+└────────────┴─────┴──────────────────┴───────┘
+```
+
+The *source* of an input is the block outside that drives it, and the source of an output is the block inside that generates it.  A subsystem enclosed by another is listed in the same way, with its full name.  The same two lists are available in code as `subsys.inports` and `subsys.outports`, each a list of plugs.
+
+To see the signal at the output of a subsystem, or of a subsystem nested inside it, watch it like the output of any other block
+
+```
+out = sim.run(main, T=5, watch=[subsys])        # the subsystem's output 0
+out = sim.run(main, T=5, watch=["squarer[0]"])  # the same, by name
+```
+
+and we could just as easily _watch_ any signal inside the subsystem, for example `squarer/function.0`.
 
 The blocks within the subsystem have names like Unix paths, they are prefixed by the subsystem's name.  A block in `subsystem1` which was enclosed by `subsystem2` would have a name like `subsystem2/subsystem1/block`.
 

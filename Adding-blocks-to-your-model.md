@@ -157,6 +157,8 @@ The inputs to a `SUBSYSTEM` block are the outputs of that subsystem's `INPORT`, 
 
 Unlike Simulink, there is only one input or output block per subsystem, but they can have multiple inputs each.
 
+The `INPORT` and `OUTPORT` blocks define the interface of a subsystem.  When the diagram is compiled they are replaced by wires, see [Subsystems](Subsystems).
+
 ## Hardware I/O
 
 Hardware I/O blocks (`ANALOGIN`, `ANALOGOUT`, `DIGITALIN`, `DIGITALOUT`, `PWMOUT`, `TELEMETRY`) are source/sink

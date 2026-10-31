@@ -256,6 +256,22 @@ These run at the start of every run, in the order `reset`, `configure`, `start`.
 `configure` is the place to use `self.insig` and `self.outsig`; they are `None` if the diagram was compiled with `evaluate=False`.
 Both are described, together with the checks that stop a run if a block misbehaves, on the [Type inference](Type-inference) page.
 
+## Parameters
+
+An argument of `__init__` that you want to be changeable after the block is created is a *parameter*, and is registered with one `add_param` call at the end of `__init__`.  The name of the parameter is the name of the argument, and the current value is `self.<name>`.  An argument that is not registered is simply fixed: you only register what can be changed.
+
+``` python
+self.add_param("K")                        # can be set at any time, between evaluations
+self.add_param("T", when="setup")          # before the run starts, because start() uses it
+self.add_param("signs", validate=self._check_signs)   # with a check on the new value
+```
+
+Fixed arguments such as `nin` need nothing, though `self.add_param("nin", when="never")` is allowed if you want to document that it is fixed.  A registered parameter can be changed with `block.set_param(name, value)` (which returns the old value), by the `--set block:param=value` option, and it is listed by `bd.report_params()` and the `--param` option.  The new value must be of the same kind as the current one: an array keeps its shape, a number can widen from integer to float but not narrow, a bool stays a bool.  A check given as `validate=` raises `ValueError` if the new value is not acceptable.
+
+If the block does not keep the value under its own name, because it built other blocks or derived state from it, make the parameter a Python `property` whose getter finds the value and whose setter applies it, and register the name in the same way.  The numerator and denominator of `LTI_SISO` are an example: setting either rebuilds the state-space matrices.
+
+See [Block parameters](Block-parameters) for the rules in full, with examples from real blocks, the table of every parameter of every block, and how a subsystem block forwards its parameters to the blocks inside it.
+
 ## Finishing touches
 
 ### Create an icon for `bdedit`
