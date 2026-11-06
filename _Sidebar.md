@@ -23,15 +23,16 @@
 
 ### Under the hood
 
-- [Block methods and attributes](Block-methods-and-attributes)
-- [Time stepping: integration, animation & events](Time-stepping)
+- [Creating a new block](Creating-a-new-block)
 - [Blocks, wires and plugs](Blocks,-Wires-and-Plugs)
+- [Time stepping: integration, animation & events](Time-stepping)
 - [Graphics blocks](Graphics-blocks)
 - [Evaluation](Evaluation)
-- [Type inference and run-time checks](Type-inference)
 - [Block parameters](Block-parameters)
 - [Runtimes and simulator state](Runtimes-and-simulator-state)
-- [Creating a new block](Creating-a-new-block)
+- [Type inference and run-time checks](Type-inference)
+- [Typing and stubs](Typing-and-stubs)
+- [Block methods and attributes](Block-methods-and-attributes)
 - [Related packages](Related-packages)
 
 ## Using bdedit
