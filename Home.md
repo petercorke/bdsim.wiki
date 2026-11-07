@@ -61,7 +61,7 @@ which contains an array of time values, an array of state values, and a list of 
 
 More details on this Wiki about:
 
-- [Adding blocks](Adding-blocks)
+- [Adding blocks](Adding-blocks-to-your-model)
 - [Connecting blocks](Connecting-blocks)
 - [Running the simulation](Running)
 
