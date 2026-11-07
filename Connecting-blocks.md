@@ -209,6 +209,32 @@ We could also have chosen to instantiate the `Kh` block inline by:
 bike.gamma = heading_error >> bd.GAIN(4)
 ```
 
+### Names of implicit blocks
+
+An expression such as `3 * x + 1` makes blocks behind the scenes, named with an underscore and a count:
+`_gain.0`, `_const.0`, `_pow.0` and `_sum.0`.  A name that starts with an underscore marks a block as private.
+Reports list these blocks last, and `bd.report_summary(implicit=False)` leaves them out.  You can give a block
+of your own a name like that for the same effect.
+
+A report shows the *current* value after the name of an implicit constant, gain or power block, so that you can
+tell them apart: `_gain.0(3)`, a small matrix as `_gain.1([[1. 2.]])` and a large one as `_gain.2<float64 6x6>`.
+The name itself is just `_gain.0`, which is what `bd["_gain.0"]` and `--set _gain.0:K=3` take:
+
+``` python
+bd["_gain.0"].K = 5
+```
+
+The count depends on the order in which the expressions are written, so adding a few lines of wiring earlier in the
+diagram can change it.  A block that you will want to change, such as the gain of a controller, is better named
+or kept in a variable:
+
+``` python
+lqr = bd.GAIN(K, name="lqr")
+reference + bd.STATE() >> lqr
+...
+lqr.K = K2                  # or bd["lqr"].K = K2
+```
+
 ### Using explicit inputs
 All blocks can accept the `inputs=` argument, a block or plug (or tuple/list of them) that connects to it &ndash; given in input port order.  For example we could write the summation line from above as
 ```
