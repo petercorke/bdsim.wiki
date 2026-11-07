@@ -45,8 +45,11 @@ sim = bdsim.BDSim(progress=False) # disable progress bar
 ```
 or later by
 ```
-sim.set_options(progress=False) # disable progress bar
+sim.options.progress = False # disable progress bar
 ```
+(`sim.set_options(...)` still works but is deprecated.)  Either way the setting stays in force for every run that follows.
+To change an option for **one run only**, pass it to `run`, see [Options for one run](#options-for-one-run) below.
+
 Options can be set from the command line, and they override any code options
 ```
 % ./eg1.py --no-progress
@@ -62,11 +65,77 @@ sim = BDSim(sysargs=False, ...)
 ```
 and explicitly set the other options in code instead.
 
+## Options for one run
+
+`run` takes the options that make sense to change from one run to the next as keyword arguments.  Each one
+overrides the value given to `BDSim` (or its default) for that run only, and the next `run` starts from the
+`BDSim` options again.
+
+``` python
+sim = bdsim.BDSim(progress=False)           # every run: no progress bar
+bd = sim.blockdiagram()
+...
+out = sim.run(bd, 10)                       # as constructed: no animation, no progress bar
+out = sim.run(bd, 10, animation=True)       # animate this run
+out = sim.run(bd, 10, progress=True, quiet=False)
+out = sim.run(bd, 10, dt=0.01, atol=1e-9)   # a sample interval and solver tolerance
+out = sim.run(bd, 10)                       # back to the constructor's options
+```
+
+The options that `run` accepts are these, the same names as in the table above:
+
+| kind | options |
+| ---- | ------- |
+| graphics | `graphics`, `animation`, `animation_rate`, `max_frames`, `movies`, `hold`, `backend`, `tiles`, `shape`, `altscreen` |
+| running | `progress`, `quiet`, `check`, `debug`, `dt`, `max_step`, `atol`, `rtol` |
+| results | `outfile`, `jsonfile`, `npzfile` |
+| parameters | `setparam`, a dict, see [Block parameters](Block-parameters#from-run) |
+
+`dt`, `max_step`, `check` and `debug` are also named parameters of `run`, and `block` is the same setting as `hold`.
+`run(bd, 10, animation=True)` is checked by an IDE and a type checker, which know the names and types of these options.
+
+The options that are fixed when `BDSim` is constructed cannot be given to `run`, which raises `TypeError` rather than
+ignoring them:
+
+``` python
+sim.run(bd, 10, blocks=True)
+# TypeError: run() cannot take the option 'blocks': the block library is loaded when BDSim is constructed
+sim.run(bd, 10, animaton=True)
+# TypeError: run() got an unexpected keyword argument 'animaton', did you mean 'animation'?
+```
+
+These are `blocks`, `verbose`, `param`, `setglob` and `banner`, because the block library, the banner and the
+command line are handled when `BDSim` is constructed.  `simtime` and `method` are not accepted either: give the
+time as `T` (and `dt`), and the integration method as `solver`, to `run`.
+
+A `backend` that matplotlib cannot switch to raises `RuntimeError` at the start of the run, with the reason.
+
+### The command line still wins
+
+An option given on the command line has the last word, including over the arguments to `run`, so a script can be
+steered without editing it:
+
+``` shell
+% ./eg1.py --dt 0.5          # eg1.py calls sim.run(bd, 10, dt=0.1)
+attempt to programmatically set option dt=0.1 is overriden by command line option dt=0.5, ignored
+```
+
+The message is printed for each option that was ignored.  This now includes `dt`, `max_step`, `check` and `block`
+(that is `hold`) which, as arguments to `run`, used to override the command line.  `--simtime` has always been
+the same, and overrides `T`.
+
+### Threaded runs
+
+`sim.submit(bd, ...)` passes its keyword arguments on to `run`, so the options work there too.  A threaded run has
+graphics, animation and hold turned off whatever it is given.
+
 ## Precedence
 
 The options can be specified by a number of mechanisms, and in decreasing priority order:
 
+* the [`BDSIM_NO_GRAPHICS` environment variable](Environment-variables#bdsim_no_graphics), which forces graphics off (and so animation and movies) and is intended for tests and CI
 * command line options
-* code options
+* options passed to `run`, for that run
+* options passed to `BDSim`
 * the [`BDSIM` environment variable](Environment-variables), a comma- or semicolon-separated list of `key=value` pairs
 * code defaults as per the table above

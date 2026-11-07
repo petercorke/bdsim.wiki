@@ -56,6 +56,38 @@ There are a number of run-time options which can be set from the code or the com
 [Runtime options](Runtime-options) for the full table of every option, its command-line switch(es),
 and default value, plus how to set options in code vs. CLI vs. the `BDSIM` environment variable.
 
+## Where to set an option
+
+An option can be given in three places, and which one you choose says how long it lasts:
+
+| where | lasts for | example |
+| ----- | --------- | ------- |
+| the `BDSim` constructor | every run | `sim = bdsim.BDSim(progress=False)` |
+| the `run` method | that run only | `out = sim.run(bd, 10, animation=True)` |
+| the command line | every run, and overrides the other two | `% ./eg1.py --no-progress` |
+
+For example, a script that normally runs without graphics, but animates the final run:
+
+``` python
+sim = bdsim.BDSim(progress=False)         # applies to every run
+bd = sim.blockdiagram()
+...
+bd.compile()
+
+for K in (1, 2, 4):                       # sweep, quietly
+    out = sim.run(bd, 10, setparam={"gain:K": K})
+
+out = sim.run(bd, 10, animation=True)     # animate this one, with K=4 as the sweep left it
+sim.done(bd, block=True)
+```
+
+Every option applies to its run only, except `setparam`, which changes the blocks, see
+[Block parameters](Block-parameters#from-run).
+
+Running `./eg1.py --no-graphics` (or setting `BDSIM_NO_GRAPHICS=1`) stops the animated run from showing anything
+without any change to the script.  The options that `run` accepts, what happens when you give it one that it cannot
+take, and the full order of precedence, are on the [Runtime options](Runtime-options#options-for-one-run) page.
+
 ## Graphics and animation options
 
 By default, with no animation, the graphics windows do not appear until `run` returns.

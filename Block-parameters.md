@@ -12,6 +12,31 @@ gain.parameters()                   # {'K': 3.0, 'premul': False}
 
 `set_param` checks the new value and raises `ValueError` or `TypeError` if it is not acceptable.  Nothing changes if it raises.
 
+## From `run`
+
+`run` can set parameters as part of the call, which suits a sweep and a threaded run (`sim.submit`):
+
+``` python
+out = sim.run(bd, 10, setparam={"gain:K": 3})
+out = sim.run(bd, 10, setparam={"gain:K": 3, "step:T": 0.5, "plant:x0": [1, 0]})
+```
+
+The keys are `"block:param"`, with the block named by its name or its id number as for `--set`, and the values are
+ordinary Python values, not text: an array, a number, a bool, a NumPy scalar such as `np.float32(2)`, or a function.
+Each value is checked by `set_param`, so a wrong kind of value, an unknown parameter, or one that is fixed raises
+`ValueError` and names the block and the parameter.
+
+> **`setparam` changes the blocks, and they stay changed after the run.**  Unlike the other options of `run` it is not
+> for that run only.  A second `run` without `setparam` uses the values that the first one set.  It is the same as
+> calling `set_param` on the block before the run, with one difference: it is done after the command line has been
+> read, so `-s gain:K=4` on the command line still wins over `setparam={"gain:K": 3}`.
+
+Each change is reported (`changed value of gain:K from 2.0 -> 3`), for `-s` as well as `setparam`, unless the `quiet`
+option is set, which is what you want in a sweep.
+
+This is new, and may change as we learn how it is used.  To put the blocks back, `set_param` the old values, which
+it returns.
+
 ## From the command line
 
 ``` shell
