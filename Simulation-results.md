@@ -67,7 +67,8 @@ Replace `out.yN` with `out.y[:, N]`.
 
 `out.stats` (a hidden field, `.stats`, exposed via normal attribute access) holds counters from the
 run: `integration_time_points`, `run_interval_calls`, `ydot_calls`, `integrator_wall_time`,
-`events_detected_total`, and `events_detected_by_source`. The same numbers are what gets printed to
+`animation_frames` (the figure refreshes of a live animation, `0` without one), `events_detected_total`, and
+`events_detected_by_source`. The same numbers are what gets printed to
 the console at the end of a run when `quiet=False`.
 
 ## Saving results to a file

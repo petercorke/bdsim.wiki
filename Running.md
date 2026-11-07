@@ -60,7 +60,7 @@ and default value, plus how to set options in code vs. CLI vs. the `BDSIM` envir
 
 By default, with no animation, the graphics windows do not appear until `run` returns.
 
-If animation is enabled the windows will appear at the start of the run and the graphics will be updated (animated) after every integration step.
+If animation is enabled the windows will appear at the start of the run and the graphics will be updated (animated) at a steady rate in simulated time, `animation_rate` frames per simulated second (20 by default), but never more than `max_frames` in total (1000 by default), so a long simulation is animated more sparsely.  See [Animation and movies](Animation-and-movies#long-simulations).
 
 At the end of simulation, if the program exits immediately the windows will all close.
 This may happen so fast you don't see them at all.

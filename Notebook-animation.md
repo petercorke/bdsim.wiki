@@ -43,7 +43,7 @@ Simulation complete ────────────────────
 
 ### Simulation duration and frame rate
 
-`animation_rate` (default 20 Hz) controls how often the display is refreshed for continuous-time blocks.  For sampled/discrete blocks (e.g. `ARMPLOT` driven by a `clock`) each clock tick produces one frame. See [Time stepping](Time-stepping) for how this cadence actually interacts with the integrator, including a real performance cost from setting it too high.
+`animation_rate` (default 20 Hz, per second of *simulated* time) controls how often the display is refreshed for continuous-time blocks, but a run never shows more than `max_frames` frames (default 1000), so a long simulation is refreshed more sparsely, see [Animation and movies](Animation-and-movies#long-simulations).  For sampled/discrete blocks (e.g. `ARMPLOT` driven by a `clock`) each clock tick produces one frame. See [Time stepping](Time-stepping) for how this cadence actually interacts with the integrator, including a real performance cost from setting it too high.
 
 ```python
 sim = bdsim.BDSim(animation=True, animation_rate=20)  # 20 Hz refresh

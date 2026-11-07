@@ -125,6 +125,12 @@ grabs a movie frame), and is called again fresh for the next interval. Within an
 integrator still chooses its own adaptive step size as normal — this isn't about micro-stepping, it's
 about how often the integrator gets interrupted and restarted.
 
+The number of these ticks is bounded.  `animation_rate` is per second of *simulated* time, so for a
+live animation of a long simulation bdsim uses `interactive_dt = max(1 / animation_rate, T / max_frames)`
+(`max_frames` is 1000 by default, `0` for no limit): a 600 s run is animated every 0.6 s, not every
+0.05 s, which is 1,000 interval boundaries and not 12,000.  Movies, the interactive debugger and
+stateless diagrams keep `1 / animation_rate`; see [Animation and movies](Animation-and-movies#long-simulations).
+
 That restart has a real cost: each `solve_ivp` call is made with no `first_step` hint carried over
 from the previous interval, so SciPy re-picks a conservative initial step from scratch every time. A
 high `animation_rate` relative to your system's actual timescale means frequent restarts and more

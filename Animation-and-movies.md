@@ -2,8 +2,9 @@
 
 Live animation and movie recording are two independent things in `bdsim`:
 
-- **Live animation** (`animation=True`, `+a`) updates the display window during a run, one frame per
-  integration step or clock tick.
+- **Live animation** (`animation=True`, `+a`) updates the display window during a run, at a steady
+  rate in simulated time (`animation_rate` frames per simulated second), limited to `max_frames` frames in
+  a run, see [Long simulations](#long-simulations).
 - **Movie recording** (`movie=` on a block, or `--movies DIR`/`-m DIR` globally) writes MP4 output at
   a steady frame rate, and works whether or not you're watching a live window — including fully
   headless, on a server with no display at all.
@@ -20,13 +21,42 @@ Some things worth knowing:
 
 - Requires `ffmpeg` on `PATH` — bdsim raises a clear error ("cannot save movie, please install
   ffmpeg") rather than failing silently if it's missing.
-- Frame rate follows the `animation_rate` option (default 20 Hz, see [Runtime options](Runtime-options)). If
+- Frame rate follows the `animation_rate` option (default 20 Hz, see [Runtime options](Runtime-options)); `max_frames` does not limit a movie. If
   movies are enabled and you haven't set `dt` explicitly, bdsim sets it to `1/animation_rate`
   automatically so output samples land cleanly on the frame grid. This same rate also paces how often
   the integrator gets interrupted and restarted — see [Time stepping](Time-stepping) for the mechanism
   and why a needlessly high rate costs real integrator overhead.
 - `--movies`/`movie=` imply `graphics=True` — they can't be combined with `-g`/`graphics=False`.
 - Pass `timestamp=True` to any graphics block to burn the simulation time into each rendered frame.
+
+## Long simulations
+
+`animation_rate` is frames per second of *simulated* time, which suits a model that runs for seconds but
+not a slow system simulated for minutes or hours: at the default 20 Hz a 600 s simulation would show
+12,000 frames. Each frame ends an integration interval and redraws the figures: a headless run of the
+temperature-control notebook's model took 268 s this way, against under a second with animation off.  `dt` does
+not help, it only sets which output samples are recorded.
+
+So a live animation is limited to `max_frames` frames per run (`--max-frames N`, default 1000, `0` for no
+limit).  If `T * animation_rate` is more than that, frames are spaced `T / max_frames` apart in simulated
+time instead, and a line is printed unless the run is quiet:
+
+```
+  animation: limiting to 1000 frames, one every 0.6s of simulated time (20 Hz would be 12000 frames)
+```
+
+A run short enough to stay under the limit is unchanged.  The limit applies only to a live animation:
+
+- a **movie** keeps its frame grid, since the video frame rate follows `animation_rate`;
+- the **interactive debugger** (`-d i`) keeps its refresh rate;
+- a diagram with **no state and no clock** is evaluated at the frames, so the frame grid is also the grid
+  its results are sampled on.
+
+With animation on, `out.t` also has points at the frames, so a long animated run has on the order of
+`max_frames` points; use `dt` for output at a different interval.
+
+After a run, the number of frames displayed is in `out.stats.animation_frames`, and printed with the
+other statistics when it is not zero.
 
 ## Headless / server / CI operation
 
