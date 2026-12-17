@@ -120,7 +120,50 @@ class MyBlock(FunctionBlock):
     nin = 1
     nout = 1
 ```
-which declares to `bdsim` the number of input and output ports the block has.  If they are not known, or are variable, set the corresponding value to -1.  These are provided to inform `bdedit` about a block without having to instantiate it.
+which declares the number of input and output ports the block has.  These are read without creating
+the block, by `bdedit` to draw a new block and by [`blocklint`](Command-line-tools#blocklint).
+
+If the number of ports can ever differ from one block of this type to another, set the class
+variable to -1.  That covers any number of ports (`SUM`) and an optional port (the `enable` input
+of `INTEGRATOR`).  Otherwise it is the number of ports.
+
+The class docstring says the same thing twice more, in `:inputs:` and `:outputs:` and in a table of
+the ports, and all three must agree:
+
+| Ports | `nin` | `:inputs:` | Port numbers in the table |
+| ----- | ----- | ---------- | ------------------------- |
+| always the same | `2` | `2` | a row for each: `0`, `1` |
+| optional | `-1` | `1 or 2` (or `0 or 1`) | a row for each port there can be |
+| any number | `-1` | `N` | one row, `i` |
+
+Outputs follow the same rule, with `nout` and `:outputs:`, and use `M` and `j` where both sides
+can be any number.  The table is a `list-table` with these four columns, and says when an optional
+port is there:
+
+```rst
+.. list-table::
+    :header-rows: 1
+
+    *   - Port type
+        - Port number
+        - Types
+        - Description
+    *   - Input
+        - 0
+        - float
+        - the signal
+    *   - Input
+        - 1
+        - bool
+        - enable, only if created with ``enable=True``
+    *   - Output
+        - 0
+        - float
+        - the result
+```
+
+`bdedit` redraws the ports of a block only when a parameter called `nin`, `nout`, `signs` or `ops`
+is changed.  A port that depends on any other parameter, such as `enable`, does not appear.
 
 ## Create the `__init__` method
 
@@ -273,6 +316,14 @@ If the block does not keep the value under its own name, because it built other 
 See [Block parameters](Block-parameters) for the rules in full, with examples from real blocks, the table of every parameter of every block, and how a subsystem block forwards its parameters to the blocks inside it.
 
 ## Finishing touches
+
+### Check your block
+
+[`blocklint`](Command-line-tools#blocklint) checks a block's methods, docstrings, ports, parameters and icon, and tries to run it for one step:
+
+```sh
+blocklint MYBLOCK
+```
 
 ### Create an icon for `bdedit`
 

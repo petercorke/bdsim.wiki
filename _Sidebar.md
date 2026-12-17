@@ -9,6 +9,7 @@
 - [Connecting blocks](Connecting-blocks)
 - [Compiling](Compiling)
 - [Running](Running)
+- [Command line tools](Command-line-tools)
 - [Watching a simulation variable](Watching-a-simulation-variable)
 - [Simulation results](Simulation-results)
 - [Runtime options](Runtime-options)
