@@ -213,6 +213,15 @@ For `SourceBlock`, `FunctionBlock`, `ContinuousBlock` or `SampledBlock` compute 
 
 The method must return a list of output port values.  For a single-output block it must return a list with a single element.
 
+**A `ContinuousBlock` must not use its inputs in `output`.** Its outputs are a function of its state alone (no direct pass through), which is what lets a feedback loop through the block close.  So `inports` can be unresolved (`None`) when `output` is called: during `compile`, and at the start of a run before anything has been computed.  Using it there fails, often with an assertion that does not point back at the cause.
+
+If one of your outputs really depends on an input (for example an acceleration that needs the applied force), compute it in `deriv`, keep it as an attribute, and return that attribute from `output`.  Two rules for the attribute:
+
+* give it a value of the right type and shape from the start (a zero array, not `None`), because the run-time checks report an output that changes type or shape;
+* clear it in `reset`, so the next run does not start with the last value of the previous one.
+
+The value returned is then the one from the previous call of `deriv`, one step behind the input.  The robotics toolbox's `FDyn` and `FDyn_X` blocks do exactly this.
+
 
 ### `step` method
 
