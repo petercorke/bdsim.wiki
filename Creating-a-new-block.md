@@ -327,7 +327,7 @@ blocklint MYBLOCK
 
 ### Create an icon for `bdedit`
 
-See the [documentation](https://github.com/petercorke/bdsim/tree/master/bdsim/blocks/Icons) in the `blocks/Icons` folder.
+See the [documentation](https://github.com/petercorke/bdsim/tree/main/src/bdsim/blocks/Icons) in the `blocks/Icons` folder.
 
 ### Create unit tests
 
